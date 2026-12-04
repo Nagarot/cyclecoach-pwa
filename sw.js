@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cycling-coach-pwa-v1';
+const CACHE_NAME = 'cycling-coach-pwa-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -25,8 +25,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.pathname.endsWith('.json')) {
-    // Network-first per scheda*.json: se c'e' rete scarica subito l'aggiornamento,
-    // altrimenti risponde con l'ultima scheda in cache.
+    // Network-first per scheda*.json e piano3gg*.json: scarica sempre il piu' recente,
+    // altrimenti risponde con l'ultima versione salvata in cache.
     event.respondWith(
       fetch(event.request, { cache: 'no-store' })
         .then((resp) => {
@@ -41,7 +41,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first per l'app shell (HTML, manifest, icona)
+  // Network-first per index.html cosi' gli aggiornamenti della PWA arrivano subito
+  if (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' })
+        .then((resp) => {
+          if (resp && resp.ok) {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return resp;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );

@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Cycling Coach — Scheda Allenamento</title>
+  <title>Cycling Coach — Scheda &amp; Piano 3gg</title>
   <style>
     :root {
       --bg: #12151B;
@@ -38,9 +38,9 @@
     .wrap { max-width: 720px; margin: 0 auto; }
     header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 10px 4px 12px 4px;
+      gap: 10px; padding: 10px 4px 10px 4px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand img { width: 34px; height: 34px; border-radius: 8px; }
@@ -52,6 +52,21 @@
       cursor: pointer; white-space: nowrap;
     }
     .btn-refresh:active { transform: scale(0.97); }
+
+    /* Barra 2 Tab Fisse */
+    .tab-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #171B23; border: 1px solid var(--border);
+      border-radius: 12px; padding: 4px; margin-bottom: 10px;
+    }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: none;
+      border-radius: 9px; padding: 9px 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active-daily { background: var(--blue); color: #FFFFFF; }
+    .tab-btn.active-3gg { background: var(--purple); color: #FFFFFF; }
+
     .status-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
       font-size: 11px; color: var(--muted); margin-bottom: 10px; padding: 0 2px;
@@ -68,9 +83,7 @@
       font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
       text-transform: uppercase; color: var(--muted); margin: 0 0 8px 0;
     }
-    .sem-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-    }
+    .sem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .sem-item {
       background: #141820; border: 1px solid var(--border); border-radius: 10px;
       padding: 8px 10px; font-size: 12px; font-weight: 700; text-align: center;
@@ -96,9 +109,7 @@
     th { font-size: 10px; text-transform: uppercase; color: var(--muted); }
     td:first-child, th:first-child { text-align: left; font-weight: 700; }
     tr.muted td { color: var(--muted); }
-    .zones-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
-    }
+    .zones-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .zone-chip {
       background: #141820; border: 1px solid var(--border); border-radius: 8px;
       padding: 7px 9px; font-size: 12px; display: flex; justify-content: space-between; align-items: center;
@@ -109,18 +120,15 @@
     }
     details summary::-webkit-details-marker { display: none; }
     .day-card { border-top: 3px solid var(--blue); }
-    .kpi-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px;
-    }
-    .kpi-mini {
-      background: #141820; border-radius: 10px; padding: 8px; text-align: center;
-    }
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+    .kpi-mini { background: #141820; border-radius: 10px; padding: 8px; text-align: center; }
     .kpi-mini .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
     .kpi-mini .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
-    .err-box {
-      background: #2C181C; border: 1px solid var(--red); color: #FFD7DC;
-      border-radius: 12px; padding: 14px; font-size: 13px;
+    .empty-box {
+      background: var(--card); border: 1px dashed var(--border); color: var(--muted);
+      border-radius: 14px; padding: 20px 16px; font-size: 13px; text-align: center;
     }
+    .empty-box strong { color: var(--text); display: block; margin-bottom: 6px; font-size: 14px; }
     .footer-actions { display: flex; gap: 8px; margin-top: 10px; }
     .btn-sec {
       flex: 1; background: var(--card2); color: var(--text); border: 1px solid var(--border);
@@ -135,11 +143,16 @@
         <img src="./icon.svg" alt="Icon" />
         <div>
           <h1 id="hdr-title">Cycling Coach</h1>
-          <div class="sub-meta" id="hdr-sub">Caricamento scheda...</div>
+          <div class="sub-meta" id="hdr-sub">Caricamento...</div>
         </div>
       </div>
-      <button class="btn-refresh" id="btn-refresh" onclick="loadData(true)">↻ Aggiorna</button>
+      <button class="btn-refresh" id="btn-refresh" onclick="refreshAll(true)">↻ Aggiorna</button>
     </header>
+
+    <nav class="tab-bar">
+      <button id="tab-daily" class="tab-btn" onclick="switchTab('daily')">📋 Scheda Oggi</button>
+      <button id="tab-3gg" class="tab-btn" onclick="switchTab('3gg')">📅 Piano 3gg</button>
+    </nav>
 
     <div class="status-bar">
       <span id="status-pill" class="pill">Connessione...</span>
@@ -152,8 +165,21 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const athleteSlug = (params.get('atleta') || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
-    const jsonFile = athleteSlug ? `./scheda_${athleteSlug}.json` : './scheda.json';
-    const storageKey = `cycling_coach_cache_${athleteSlug || 'default'}`;
+    const suffix = athleteSlug ? `_${athleteSlug}` : '';
+    const FILES = {
+      daily: `./scheda${suffix}.json`,
+      '3gg': `./piano3gg${suffix}.json`
+    };
+    const STORAGE_KEYS = {
+      daily: `cycling_coach_daily_${athleteSlug || 'default'}`,
+      '3gg': `cycling_coach_3gg_${athleteSlug || 'default'}`
+    };
+
+    let activeTab = (params.get('tab') === '3gg') ? '3gg' : 'daily';
+    const state = {
+      daily: { data: null, status: 'init', color: '#9AA5B6' },
+      '3gg': { data: null, status: 'init', color: '#9AA5B6' }
+    };
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -167,10 +193,17 @@
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function setStatus(text, color) {
-      const el = document.getElementById('status-pill');
-      el.textContent = text;
-      el.style.color = color || '#EEF2F7';
+    function updateTabButtons() {
+      const bD = document.getElementById('tab-daily');
+      const b3 = document.getElementById('tab-3gg');
+      bD.className = 'tab-btn' + (activeTab === 'daily' ? ' active-daily' : '');
+      b3.className = 'tab-btn' + (activeTab === '3gg' ? ' active-3gg' : '');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      updateTabButtons();
+      renderActiveTab();
     }
 
     function renderZonesSection(zPow, zTrq, stats) {
@@ -196,7 +229,7 @@
       `;
     }
 
-    function renderDaily(d) {
+    function renderDailyHtml(d) {
       const st = d.athlete_stats || {};
       const mb = d.morning_base || {};
       const tgt = d.target || {};
@@ -290,7 +323,7 @@
       `;
     }
 
-    function renderThreeDay(d) {
+    function renderThreeDayHtml(d) {
       const st = d.athlete_stats || {};
       const sm = d.summary || {};
       document.getElementById('hdr-title').textContent = athleteSlug ? `Piano 3gg — ${athleteSlug.toUpperCase()}` : 'Piano 3 Giorni';
@@ -329,11 +362,27 @@
       `;
     }
 
-    function renderPayload(data) {
+    function renderActiveTab() {
+      const slot = state[activeTab];
+      const pill = document.getElementById('status-pill');
+      pill.textContent = slot.status;
+      pill.style.color = slot.color;
+
       const app = document.getElementById('app');
-      let html = data.type === 'three_day' ? renderThreeDay(data) : renderDaily(data);
-      if (data.raw_txt) {
-        window.__RAW_TXT__ = data.raw_txt;
+      if (!slot.data) {
+        document.getElementById('hdr-title').textContent = athleteSlug ? `Coach — ${athleteSlug.toUpperCase()}` : 'Cycling Coach';
+        document.getElementById('hdr-sub').textContent = activeTab === '3gg' ? 'Piano 3 Giorni' : 'Scheda Giornaliera';
+        document.getElementById('updated-at').textContent = '-';
+        const hint = activeTab === '3gg'
+          ? `Non hai ancora pubblicato un Piano 3 Giorni (${esc(FILES['3gg'])}). Apri '📅 Piano 3gg' sul PC, clicca 'Esporta' e poi '☁ Pubblica su PWA'.`
+          : `Nessuna Scheda Giornaliera pubblicata (${esc(FILES.daily)}). Apri '📋 Scheda' sul PC e clicca '☁ Pubblica su PWA'.`;
+        app.innerHTML = `<div class="empty-box"><strong>Nessun contenuto ancora pubblicato</strong>${hint}</div>`;
+        return;
+      }
+
+      let html = (slot.data.type === 'three_day') ? renderThreeDayHtml(slot.data) : renderDailyHtml(slot.data);
+      if (slot.data.raw_txt) {
+        window.__RAW_TXT__ = slot.data.raw_txt;
         html += `
           <div class="footer-actions">
             <button class="btn-sec" onclick="copyRaw()">📋 Copia Testo Completo (.txt)</button>
@@ -345,42 +394,45 @@
 
     function copyRaw() {
       if (!window.__RAW_TXT__) return;
-      navigator.clipboard.writeText(window.__RAW_TXT__)
-        .then(() => setStatus('Copiato negli appunti!', '#2ECC71'))
-        .catch(() => {});
+      navigator.clipboard.writeText(window.__RAW_TXT__).then(() => {
+        const pill = document.getElementById('status-pill');
+        pill.textContent = 'Copiato negli appunti!';
+        pill.style.color = '#2ECC71';
+      }).catch(() => {});
     }
 
-    async function loadData(manual = false) {
-      const btn = document.getElementById('btn-refresh');
-      btn.disabled = true;
-      setStatus(manual ? 'Aggiornamento...' : 'Verifica online...', '#F39C12');
+    async function fetchSlot(key) {
       try {
-        const resp = await fetch(`${jsonFile}?t=${Date.now()}`, { cache: 'no-store' });
+        const resp = await fetch(`${FILES[key]}?t=${Date.now()}`, { cache: 'no-store' });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
-        try { localStorage.setItem(storageKey, JSON.stringify(data)); } catch (_) {}
-        renderPayload(data);
-        setStatus('Online • Aggiornata', '#2ECC71');
+        try { localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(data)); } catch (_) {}
+        state[key] = { data, status: 'Online • Aggiornata', color: '#2ECC71' };
       } catch (err) {
-        const cached = localStorage.getItem(storageKey);
+        const cached = localStorage.getItem(STORAGE_KEYS[key]);
         if (cached) {
-          renderPayload(JSON.parse(cached));
-          setStatus('Offline • Da Cache', '#F39C12');
+          state[key] = { data: JSON.parse(cached), status: 'Offline • Da Cache', color: '#F39C12' };
         } else {
-          document.getElementById('app').innerHTML = `
-            <div class="err-box">
-              <strong>Impossibile caricare ${esc(jsonFile)}</strong><br/>
-              Verifica che il file sia stato pubblicato dal PC o che la connessione sia attiva.
-            </div>
-          `;
-          setStatus('Non disponibile', '#E04F5F');
+          state[key] = { data: null, status: 'Non ancora pubblicato', color: '#9AA5B6' };
         }
-      } finally {
-        btn.disabled = false;
       }
     }
 
-    loadData(false);
+    async function refreshAll(manual = false) {
+      const btn = document.getElementById('btn-refresh');
+      btn.disabled = true;
+      state[activeTab].status = manual ? 'Aggiornamento...' : 'Verifica online...';
+      state[activeTab].color = '#F39C12';
+      updateTabButtons();
+      renderActiveTab();
+
+      await Promise.all([fetchSlot('daily'), fetchSlot('3gg')]);
+      renderActiveTab();
+      btn.disabled = false;
+    }
+
+    updateTabButtons();
+    refreshAll(false);
   </script>
 </body>
 </html>
