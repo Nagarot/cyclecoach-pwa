@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
-  "type": "three_day",
-  "updated_at": "2026-12-04 16:49",
-  "date": "2026-12-04 → 2026-12-06",
+  "type": "daily",
+  "updated_at": "2026-12-04 17:04",
+  "date": "2026-12-04",
+  "profile": "Medio",
   "pmc_mode": "Globale",
   "load_lbl": "waTSS",
+  "force_rest_tomorrow": false,
   "athlete_stats": {
     "cp_w": 365,
     "w_kg": 3.51,
@@ -13,112 +15,90 @@
     "tau_cp_nm": 41.0,
     "rpm_rif": 85
   },
-  "days": [
+  "morning_base": {
+    "ctl": 49.2,
+    "atl": 63.2,
+    "tsb": -14.1,
+    "doms": 37,
+    "ew_5d": 0.36,
+    "consec_days": 3
+  },
+  "semaphores": [
     {
-      "day_label": "GIORNO 1 (OGGI)",
-      "date": "2026-12-04",
-      "profile": "Medio",
-      "chosen_load": 57,
-      "load_lbl": "waTSS",
-      "quality_title": "SGAMBATA RIGENERANTE (Z1 / Z2 AGILE)",
-      "quality_color": "#2ECC71",
-      "practical_str": "In sella: ~1h 50m @ 190-215 W xPower (0 cicli W', 90-95 rpm agili) | ⚡ ~1311 kJ (~1311 kcal)",
-      "kcal_span": "~1311 kJ (~1311 kcal)",
-      "morning_base": {
-        "ctl": 49.2,
-        "atl": 63.2,
-        "tsb": -14.1,
-        "doms": 37,
-        "ew_5d": 0.36
-      },
-      "closing": {
-        "ctl": 49.3,
-        "atl": 62.3,
-        "tsb_tomorrow": -13.0,
-        "acwr": 1.26,
-        "ramp": 3.2
-      },
-      "structure": [
-        "• Durata totale: ~110 min continui in pianura o su rulli.",
-        "• Intensita' target: 182-219 W (Z1 / Z2 molto leggera).",
-        "• Cadenza & Coppia: 90-98 rpm agili, mantenendo la coppia sempre sotto 29 Nm.",
-        "• Regola d'oro: zero fuorisoglia sui cavalcavia; se i battiti salgono, scala rapporto."
-      ]
+      "label": "TSB -14.1 [SOLO SS/Z2]",
+      "color": "#F39C12"
     },
     {
-      "day_label": "GIORNO 2 (DOMANI)",
-      "date": "2026-12-05",
-      "profile": "Aggressivo",
-      "chosen_load": 109,
-      "load_lbl": "waTSS",
-      "quality_title": "FONDO AEROBICO ESTENSIVO (Z2 PURA)",
-      "quality_color": "#2ECC71",
-      "practical_str": "In sella: 2h 05m - 3h 15m @ 234-259 W xPower (IFx ~0.68, erogazione regolare) | ⚡ 1773-2925 kJ (~1773-2925 kcal)",
-      "kcal_span": "1773 - 2925 kJ (~1773 - 2925 kcal)",
-      "morning_base": {
-        "ctl": 49.3,
-        "atl": 62.3,
-        "tsb": -13.0,
-        "doms": 25,
-        "ew_5d": 0.03
-      },
-      "closing": {
-        "ctl": 50.8,
-        "atl": 69.0,
-        "tsb_tomorrow": -18.2,
-        "acwr": 1.36,
-        "ramp": 2.0
-      },
-      "structure": [
-        "1. AVVIO (10-15 min): progressione morbida fino a 234 W.",
-        "2. CORPO AEROBICO (120 min): erogazione costante in Z2 @ 234-266 W (IFx ~0.68).",
-        "-> Cadenza: 85-92 rpm; sui cavalcavia/salite limita i picchi sotto CP (365 W) per non intaccare W'.",
-        "3. DEFATICAMENTO (10 min): scioglimento progressivo fino a 190 W."
-      ]
+      "label": "DOMS 37 [ALTO]",
+      "color": "#E04F5F"
     },
     {
-      "day_label": "GIORNO 3 (DOPODOMANI)",
-      "date": "2026-12-06",
-      "profile": "Aggressivo",
-      "chosen_load": 112,
-      "load_lbl": "waTSS",
-      "quality_title": "VOLUME AEROBICO / TEMPO (Z2 - Z3 BASSA)",
-      "quality_color": "#F39C12",
-      "practical_str": "In sella: 1h 45m - 2h 30m @ 252-277 W xPower (IFx ~0.73, Cicli W' < 0.6) | ⚡ 1573-2325 kJ (~1573-2325 kcal)",
-      "kcal_span": "1573 - 2325 kJ (~1573 - 2325 kcal)",
-      "morning_base": {
-        "ctl": 50.8,
-        "atl": 69.0,
-        "tsb": -18.2,
-        "doms": 17,
-        "ew_5d": 0.18
-      },
-      "closing": {
-        "ctl": 52.2,
-        "atl": 75.1,
-        "tsb_tomorrow": -22.9,
-        "acwr": 1.44,
-        "ramp": 1.5
-      },
-      "structure": [
-        "1. AVVIO (15 min): Z2 leggera @ 219-248 W.",
-        "2. CORPO CENTRALE TEMPO / MEDIO (90 min): ritmo sostenuto @ 255-299 W (Z2 alta - Z3).",
-        "-> Gestione salite: non superare 347 W sulle rampe; mantieni 82-90 rpm.",
-        "3. CHIUSURA (10 min): defaticamento agile @ 201 W."
-      ]
+      "label": "eW'Cyc 0.36 [FRESCO]",
+      "color": "#2ECC71"
+    },
+    {
+      "label": "nDec +8.1% In (2g) [RESIDUO]",
+      "color": "#F39C12"
     }
   ],
-  "summary": {
-    "total_load": 278,
-    "load_lbl": "waTSS",
-    "total_hours": 6.0,
-    "total_kj": 5085,
-    "total_kcal": 5085,
-    "final_ctl": 52.2,
-    "final_atl": 75.1,
-    "final_tsb": -22.9,
-    "final_acwr": 1.44
+  "target": {
+    "title": "SGAMBATA RIGENERANTE (Z1 / Z2 AGILE)",
+    "color": "#2ECC71",
+    "min": 46,
+    "target": 57,
+    "max": 57,
+    "practical_str": "In sella: ~1h 50m @ 190-215 W xPower (0 cicli W', 90-95 rpm agili) | ⚡ ~1311 kJ (~1311 kcal)",
+    "zone_str": "Z1-Z2 bassa (190-215 W)",
+    "cadence_advice": "90-98 rpm agili (bassa coppia < 30 Nm)",
+    "kcal_span": "~1311 kJ (~1311 kcal)"
   },
+  "structure": [
+    "• Durata totale: ~110 min continui in pianura o su rulli.",
+    "• Intensita' target: 182-219 W (Z1 / Z2 molto leggera).",
+    "• Cadenza & Coppia: 90-98 rpm agili, mantenendo la coppia sempre sotto 29 Nm.",
+    "• Regola d'oro: zero fuorisoglia sui cavalcavia; se i battiti salgono, scala rapporto."
+  ],
+  "gym_advice": {
+    "status": "RED",
+    "color": "#E04F5F",
+    "badge": "🔴 PALESTRA: SCONSIGLIATA (ultima 1g fa)",
+    "detail": "Alternativa Palestra (Sconsigliata): DOMS a 37 o fatica sistemica elevata (TSB -14.1, ACWR 1.29). Limitati a 15' di mobilita' articolare e stretching."
+  },
+  "reasons": [
+    "Budget CTL (49.2, finestra nDec 3g): margine per 46-57 waTSS (domani TSB -13.0, ACWR 1.26, Ramp +3.2).",
+    "Coda Deriva Residua (2g fa, nDec% normalizzato (Indoor: +10.6% → +8.1% eff.)): HIIT massimale bloccato, sbloccato Doppio Binario (Qualita' Sweet Spot controllata oppure Volume Z2 costante).",
+    "Freno Muscolare attivo (-25%): DOMS Gambe a 37.",
+    "Obiettivo rigenerante: ossigenazione muscolare senza intaccare W' o glicogeno."
+  ],
+  "scenarios": [
+    {
+      "name": "1. Riposo (0)",
+      "muted": true,
+      "ctl": 48.0,
+      "atl": 54.2,
+      "tsb_tomorrow": -6.2,
+      "ramp": 1.9,
+      "acwr": 1.13,
+      "monotony": 1.19,
+      "doms": 37,
+      "verdict": "OK per profilo Medio: tutti i parametri restano entro soglia.",
+      "verdict_color": "#2ECC71"
+    },
+    {
+      "name": "2. Solo Bici (57 waTSS)",
+      "muted": false,
+      "ctl": 49.3,
+      "atl": 62.3,
+      "tsb_tomorrow": -13.0,
+      "ramp": 3.2,
+      "acwr": 1.26,
+      "monotony": 1.51,
+      "doms": 37,
+      "verdict": "OK per profilo Medio: tutti i parametri restano entro soglia.",
+      "verdict_color": "#2ECC71"
+    }
+  ],
+  "double_verdict": null,
   "zones_power": [
     {
       "code": "Z1",
@@ -193,5 +173,5 @@
       "color": "#E04F5F"
     }
   ],
-  "raw_txt": "==========================================================================\n  PIANO OPERATIVO 3 GIORNI (2026-12-04 -> 2026-12-06)\n==========================================================================\nSOGLIE ATTIVE : CP 365 W (3.51 W/kg) | W' 26.5 kJ | Peso 104.0 kg | τCP 41.0 Nm (@85 rpm)\nZONE WATT     : Z1 0-201W | Z2 202-274W | Z3 275-328W | Z4 329-383W | Z5 384-438W | Z6 >438W\n==========================================================================\n\n▶ GIORNO 1 (OGGI) — 2026-12-04  [Modalita': Medio]\n  Base mattina : CTL 49.2 | ATL 63.2 | TSB -14.1 | DOMS 37 | eW' 5gg 0.36\n  Prescrizione : SGAMBATA RIGENERANTE (Z1 / Z2 AGILE) (57 waTSS) | Stima: ~1311 kJ (~1311 kcal)\n  In sella     : In sella: ~1h 50m @ 190-215 W xPower (0 cicli W', 90-95 rpm agili) | ⚡ ~1311 kJ (~1311 kcal)\n  Chiusura sera: CTL 49.3 | ATL 62.3 | TSB Domani -13.0 | ACWR 1.26 | Ramp +3.2\n  Dettaglio    :\n    • Durata totale: ~110 min continui in pianura o su rulli.\n    • Intensita' target: 182-219 W (Z1 / Z2 molto leggera).\n    • Cadenza & Coppia: 90-98 rpm agili, mantenendo la coppia sempre sotto 29 Nm.\n    • Regola d'oro: zero fuorisoglia sui cavalcavia; se i battiti salgono, scala rapporto.\n\n▶ GIORNO 2 (DOMANI) — 2026-12-05  [Modalita': Aggressivo]\n  Base mattina : CTL 49.3 | ATL 62.3 | TSB -13.0 | DOMS 25 | eW' 5gg 0.03\n  Prescrizione : FONDO AEROBICO ESTENSIVO (Z2 PURA) (109 waTSS) | Stima: 1773 - 2925 kJ (~1773 - 2925 kcal)\n  In sella     : In sella: 2h 05m - 3h 15m @ 234-259 W xPower (IFx ~0.68, erogazione regolare) | ⚡ 1773-2925 kJ (~1773-2925 kcal)\n  Chiusura sera: CTL 50.8 | ATL 69.0 | TSB Domani -18.2 | ACWR 1.36 | Ramp +2.0\n  Dettaglio    :\n    1. AVVIO (10-15 min): progressione morbida fino a 234 W.\n    2. CORPO AEROBICO (120 min): erogazione costante in Z2 @ 234-266 W (IFx ~0.68).\n       -> Cadenza: 85-92 rpm; sui cavalcavia/salite limita i picchi sotto CP (365 W) per non intaccare W'.\n    3. DEFATICAMENTO (10 min): scioglimento progressivo fino a 190 W.\n\n▶ GIORNO 3 (DOPODOMANI) — 2026-12-06  [Modalita': Aggressivo]\n  Base mattina : CTL 50.8 | ATL 69.0 | TSB -18.2 | DOMS 17 | eW' 5gg 0.18\n  Prescrizione : VOLUME AEROBICO / TEMPO (Z2 - Z3 BASSA) (112 waTSS) | Stima: 1573 - 2325 kJ (~1573 - 2325 kcal)\n  In sella     : In sella: 1h 45m - 2h 30m @ 252-277 W xPower (IFx ~0.73, Cicli W' < 0.6) | ⚡ 1573-2325 kJ (~1573-2325 kcal)\n  Chiusura sera: CTL 52.2 | ATL 75.1 | TSB Domani -22.9 | ACWR 1.44 | Ramp +1.5\n  Dettaglio    :\n    1. AVVIO (15 min): Z2 leggera @ 219-248 W.\n    2. CORPO CENTRALE TEMPO / MEDIO (90 min): ritmo sostenuto @ 255-299 W (Z2 alta - Z3).\n       -> Gestione salite: non superare 347 W sulle rampe; mantieni 82-90 rpm.\n    3. CHIUSURA (10 min): defaticamento agile @ 201 W.\n\n==========================================================================\nRIEPILOGO BLOCCO 3 GIORNI : Carico Totale 278 waTSS | Tempo 6.0 ore | Lavoro ~5085 kJ (~5085 kcal)\nSTATO FINALE AL 3° GIORNO : CTL 52.2 | ATL 75.1 | TSB Mattina Dopo -22.9 | ACWR 1.44\n=========================================================================="
+  "raw_txt": "==========================================================================\n  SCHEDA ALLENAMENTO GIORNALIERA — 2026-12-04 (Profilo: Medio)\n==========================================================================\nATLETA & SOGLIE ATTIVE : CP 365 W (3.51 W/kg) | W' 26.5 kJ | Peso 104.0 kg | τCP 41.0 Nm (@85 rpm)\nBASE PRE-USCITA (Globale): CTL 49.2 | ATL 63.2 | TSB -14.1 | DOMS 37 | eW' 5gg 0.36\n--------------------------------------------------------------------------\nOBIETTIVO SEDUTA       : SGAMBATA RIGENERANTE (Z1 / Z2 AGILE)\nCARICO TARGET          : 46 - 57 waTSS (Target ideale: 57 waTSS)\nSTIMA LAVORO & CONSUMO : ~1311 kJ (~1311 kcal)\nINDICAZIONE IN SELLA   : In sella: ~1h 50m @ 190-215 W xPower (0 cicli W', 90-95 rpm agili) | ⚡ ~1311 kJ (~1311 kcal)\nZONA & CADENZA TARGET  : Z1-Z2 bassa (190-215 W)  |  90-98 rpm agili (bassa coppia < 30 Nm)\n--------------------------------------------------------------------------\nSTRUTTURA PRATICA CONSIGLIATA (Pronta per Garmin / Ciclocomputer):\n  • Durata totale: ~110 min continui in pianura o su rulli.\n  • Intensita' target: 182-219 W (Z1 / Z2 molto leggera).\n  • Cadenza & Coppia: 90-98 rpm agili, mantenendo la coppia sempre sotto 29 Nm.\n  • Regola d'oro: zero fuorisoglia sui cavalcavia; se i battiti salgono, scala rapporto.\n--------------------------------------------------------------------------\nOPZIONE PALESTRA / CROSS-TRAINING ODIERNA:\n  Alternativa Palestra (Sconsigliata): DOMS a 37 o fatica sistemica elevata (TSB -14.1, ACWR 1.29). Limitati a 15' di mobilita' articolare e stretching.\n--------------------------------------------------------------------------\nZONE DI POTENZA DI RIFERIMENTO (Calibrate su CP attiva):\n  • Z1 Recupero Attivo   (<55% CP)   :   0 - 201 W\n  • Z2 Fondo Aerobico    (55-75% CP) : 202 - 274 W\n  • Z3 Tempo / Medio     (75-90% CP) : 275 - 328 W\n  • Z4 Soglia / SS       (90-105% CP): 329 - 383 W\n  • Z5 VO2max            (105-120%): 384 - 438 W\n  • Z6 Capacita' Anaer.  (>120% CP)  : > 438 W\n\nZONE DI COPPIA BIOMECCANICA (Calibrate su τCP):\n  • T1 Agile (<85% τCP)  : < 34.9 Nm   |  T2 Naturale (85-105%) : 34.9 - 43.1 Nm\n  • T3 Forza (105-125%)  : 43.1 - 51.2 Nm  |  T4 Max Torque (>125%) : > 51.2 Nm\n--------------------------------------------------------------------------\nANALISI FISIOLOGICA DEL COACH:\n  • Budget CTL (49.2, finestra nDec 3g): margine per 46-57 waTSS (domani TSB -13.0, ACWR 1.26, Ramp +3.2).\n  • Coda Deriva Residua (2g fa, nDec% normalizzato (Indoor: +10.6% → +8.1% eff.)): HIIT massimale bloccato, sbloccato Doppio Binario (Qualita' Sweet Spot controllata oppure Volume Z2 costante).\n  • Freno Muscolare attivo (-25%): DOMS Gambe a 37.\n  • Obiettivo rigenerante: ossigenazione muscolare senza intaccare W' o glicogeno.\n--------------------------------------------------------------------------\nPROIEZIONE FINE GIORNATA IN BASE ALLO SCENARIO SCELTO OGGI (TSB = Domani):\n  Scenario Oggi          |   CTL |   ATL | TSB Dom |  Ramp | ACWR | Mon. | DOMS\n  ------------------------------------------------------------------------\n  1. Riposo (0)          |  48.0 |  54.2 |    -6.2 |  +1.9 | 1.13 | 1.19 |   37\n  2. Solo Bici (57 waTSS) |  49.3 |  62.3 |   -13.0 |  +3.2 | 1.26 | 1.51 |   37\n  3-4. Palestra / Doppia : Sconsigliata oggi (DOMS o fatica sistemica elevati).\n=========================================================================="
 }
