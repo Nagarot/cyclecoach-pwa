@@ -1,0 +1,17 @@
+{
+  "name": "Cycling Coach — Scheda Allenamento",
+  "short_name": "Cycling Coach",
+  "description": "Scheda giornaliera e piano 3 giorni offline dal tuo Adaptive Coach V12.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#12151B",
+  "theme_color": "#12151B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

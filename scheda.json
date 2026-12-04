@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "type": "daily",
+  "updated_at": "In attesa della prima pubblicazione",
+  "date": "Pronto",
+  "profile": "Medio",
+  "pmc_mode": "Globale",
+  "load_lbl": "waTSS",
+  "force_rest_tomorrow": false,
+  "athlete_stats": {
+    "cp_w": 300,
+    "w_kg": 4.0,
+    "w_prime_kj": 20.0,
+    "peso_kg": 75.0,
+    "tau_cp_nm": 33.7,
+    "rpm_rif": 85
+  },
+  "morning_base": {
+    "ctl": 50.0,
+    "atl": 55.0,
+    "tsb": -5.0,
+    "doms": 8,
+    "ew_5d": 0.4,
+    "consec_days": 2
+  },
+  "semaphores": [
+    {
+      "label": "TSB -5.0 [OK]",
+      "color": "#2ECC71"
+    },
+    {
+      "label": "DOMS 8 [OK]",
+      "color": "#2ECC71"
+    },
+    {
+      "label": "eW'Cyc 0.40 [FRESCO]",
+      "color": "#2ECC71"
+    },
+    {
+      "label": "Deriva N/D [OK]",
+      "color": "#2ECC71"
+    }
+  ],
+  "target": {
+    "title": "PWA CONFIGURATA CORRETTAMENTE!",
+    "color": "#2ECC71",
+    "min": 50,
+    "target": 60,
+    "max": 70,
+    "practical_str": "Premi '☁ Pubblica su PWA' dalla finestra Scheda o Piano 3gg sul PC per inviare qui il tuo primo allenamento reale.",
+    "zone_str": "Z2 / Sweet Spot",
+    "cadence_advice": "85-92 rpm",
+    "kcal_span": "~1000 kJ (~1000 kcal)"
+  },
+  "structure": [
+    "1. Aggiungi questa pagina alla Schermata Home del telefono (Condividi -> Aggiungi a schermata Home).",
+    "2. Sul PC apri Cycling Tracker V12, genera una Scheda e premi '☁ Pubblica su PWA'.",
+    "3. Tocca l'icona sul telefono: la scheda si aggiornera' e restera' disponibile anche offline!"
+  ],
+  "gym_advice": null,
+  "reasons": [
+    "Questa e' una scheda di esempio iniziale. Scomparira' al primo invio dal tuo PC."
+  ],
+  "scenarios": [],
+  "double_verdict": null,
+  "zones_power": [],
+  "zones_torque": [],
+  "raw_txt": ""
+}
