@@ -1,69 +1,177 @@
 {
   "schema_version": 1,
   "type": "daily",
-  "updated_at": "In attesa della prima pubblicazione",
-  "date": "Pronto",
+  "updated_at": "2026-12-04 16:44",
+  "date": "2026-12-04",
   "profile": "Medio",
   "pmc_mode": "Globale",
   "load_lbl": "waTSS",
   "force_rest_tomorrow": false,
   "athlete_stats": {
-    "cp_w": 300,
-    "w_kg": 4.0,
-    "w_prime_kj": 20.0,
-    "peso_kg": 75.0,
-    "tau_cp_nm": 33.7,
+    "cp_w": 365,
+    "w_kg": 3.51,
+    "w_prime_kj": 26.5,
+    "peso_kg": 104.0,
+    "tau_cp_nm": 41.0,
     "rpm_rif": 85
   },
   "morning_base": {
-    "ctl": 50.0,
-    "atl": 55.0,
-    "tsb": -5.0,
-    "doms": 8,
-    "ew_5d": 0.4,
-    "consec_days": 2
+    "ctl": 49.2,
+    "atl": 63.2,
+    "tsb": -14.1,
+    "doms": 37,
+    "ew_5d": 0.36,
+    "consec_days": 3
   },
   "semaphores": [
     {
-      "label": "TSB -5.0 [OK]",
+      "label": "TSB -14.1 [SOLO SS/Z2]",
+      "color": "#F39C12"
+    },
+    {
+      "label": "DOMS 37 [ALTO]",
+      "color": "#E04F5F"
+    },
+    {
+      "label": "eW'Cyc 0.36 [FRESCO]",
       "color": "#2ECC71"
     },
     {
-      "label": "DOMS 8 [OK]",
-      "color": "#2ECC71"
-    },
-    {
-      "label": "eW'Cyc 0.40 [FRESCO]",
-      "color": "#2ECC71"
-    },
-    {
-      "label": "Deriva N/D [OK]",
-      "color": "#2ECC71"
+      "label": "nDec +8.1% In (2g) [RESIDUO]",
+      "color": "#F39C12"
     }
   ],
   "target": {
-    "title": "PWA CONFIGURATA CORRETTAMENTE!",
+    "title": "SGAMBATA RIGENERANTE (Z1 / Z2 AGILE)",
     "color": "#2ECC71",
-    "min": 50,
-    "target": 60,
-    "max": 70,
-    "practical_str": "Premi '☁ Pubblica su PWA' dalla finestra Scheda o Piano 3gg sul PC per inviare qui il tuo primo allenamento reale.",
-    "zone_str": "Z2 / Sweet Spot",
-    "cadence_advice": "85-92 rpm",
-    "kcal_span": "~1000 kJ (~1000 kcal)"
+    "min": 46,
+    "target": 57,
+    "max": 57,
+    "practical_str": "In sella: ~1h 50m @ 190-215 W xPower (0 cicli W', 90-95 rpm agili) | ⚡ ~1311 kJ (~1311 kcal)",
+    "zone_str": "Z1-Z2 bassa (190-215 W)",
+    "cadence_advice": "90-98 rpm agili (bassa coppia < 30 Nm)",
+    "kcal_span": "~1311 kJ (~1311 kcal)"
   },
   "structure": [
-    "1. Aggiungi questa pagina alla Schermata Home del telefono (Condividi -> Aggiungi a schermata Home).",
-    "2. Sul PC apri Cycling Tracker V12, genera una Scheda e premi '☁ Pubblica su PWA'.",
-    "3. Tocca l'icona sul telefono: la scheda si aggiornera' e restera' disponibile anche offline!"
+    "• Durata totale: ~110 min continui in pianura o su rulli.",
+    "• Intensita' target: 182-219 W (Z1 / Z2 molto leggera).",
+    "• Cadenza & Coppia: 90-98 rpm agili, mantenendo la coppia sempre sotto 29 Nm.",
+    "• Regola d'oro: zero fuorisoglia sui cavalcavia; se i battiti salgono, scala rapporto."
   ],
-  "gym_advice": null,
+  "gym_advice": {
+    "status": "RED",
+    "color": "#E04F5F",
+    "badge": "🔴 PALESTRA: SCONSIGLIATA (ultima 1g fa)",
+    "detail": "Alternativa Palestra (Sconsigliata): DOMS a 37 o fatica sistemica elevata (TSB -14.1, ACWR 1.29). Limitati a 15' di mobilita' articolare e stretching."
+  },
   "reasons": [
-    "Questa e' una scheda di esempio iniziale. Scomparira' al primo invio dal tuo PC."
+    "Budget CTL (49.2, finestra nDec 3g): margine per 46-57 waTSS (domani TSB -13.0, ACWR 1.26, Ramp +3.2).",
+    "Coda Deriva Residua (2g fa, nDec% normalizzato (Indoor: +10.6% → +8.1% eff.)): HIIT massimale bloccato, sbloccato Doppio Binario (Qualita' Sweet Spot controllata oppure Volume Z2 costante).",
+    "Freno Muscolare attivo (-25%): DOMS Gambe a 37.",
+    "Obiettivo rigenerante: ossigenazione muscolare senza intaccare W' o glicogeno."
   ],
-  "scenarios": [],
+  "scenarios": [
+    {
+      "name": "1. Riposo (0)",
+      "muted": true,
+      "ctl": 48.0,
+      "atl": 54.2,
+      "tsb_tomorrow": -6.2,
+      "ramp": 1.9,
+      "acwr": 1.13,
+      "monotony": 1.19,
+      "doms": 37,
+      "verdict": "OK per profilo Medio: tutti i parametri restano entro soglia.",
+      "verdict_color": "#2ECC71"
+    },
+    {
+      "name": "2. Solo Bici (57 waTSS)",
+      "muted": false,
+      "ctl": 49.3,
+      "atl": 62.3,
+      "tsb_tomorrow": -13.0,
+      "ramp": 3.2,
+      "acwr": 1.26,
+      "monotony": 1.51,
+      "doms": 37,
+      "verdict": "OK per profilo Medio: tutti i parametri restano entro soglia.",
+      "verdict_color": "#2ECC71"
+    }
+  ],
   "double_verdict": null,
-  "zones_power": [],
-  "zones_torque": [],
-  "raw_txt": ""
+  "zones_power": [
+    {
+      "code": "Z1",
+      "name": "Recupero Attivo",
+      "pct": "<55% CP",
+      "range": "0 - 201 W",
+      "color": "#7F8C8D"
+    },
+    {
+      "code": "Z2",
+      "name": "Fondo Aerobico",
+      "pct": "55-75% CP",
+      "range": "202 - 274 W",
+      "color": "#3B8ED0"
+    },
+    {
+      "code": "Z3",
+      "name": "Tempo / Medio",
+      "pct": "75-90% CP",
+      "range": "275 - 328 W",
+      "color": "#2ECC71"
+    },
+    {
+      "code": "Z4",
+      "name": "Soglia / Sweet Spot",
+      "pct": "90-105% CP",
+      "range": "329 - 383 W",
+      "color": "#F1C40F"
+    },
+    {
+      "code": "Z5",
+      "name": "VO2max",
+      "pct": "105-120% CP",
+      "range": "384 - 438 W",
+      "color": "#E67E22"
+    },
+    {
+      "code": "Z6",
+      "name": "Capacita' Anaerobica",
+      "pct": ">120% CP",
+      "range": "> 438 W",
+      "color": "#E04F5F"
+    }
+  ],
+  "zones_torque": [
+    {
+      "code": "T1",
+      "name": "Agile",
+      "pct": "<85% τCP",
+      "range": "< 34.9 Nm",
+      "color": "#2ECC71"
+    },
+    {
+      "code": "T2",
+      "name": "Naturale",
+      "pct": "85-105% τCP",
+      "range": "34.9 - 43.1 Nm",
+      "color": "#3B8ED0"
+    },
+    {
+      "code": "T3",
+      "name": "Forza Resistente",
+      "pct": "105-125% τCP",
+      "range": "43.1 - 51.2 Nm",
+      "color": "#F39C12"
+    },
+    {
+      "code": "T4",
+      "name": "Max Torque",
+      "pct": ">125% τCP",
+      "range": "> 51.2 Nm",
+      "color": "#E04F5F"
+    }
+  ],
+  "raw_txt": "==========================================================================\n  SCHEDA ALLENAMENTO GIORNALIERA — 2026-12-04 (Profilo: Medio)\n==========================================================================\nATLETA & SOGLIE ATTIVE : CP 365 W (3.51 W/kg) | W' 26.5 kJ | Peso 104.0 kg | τCP 41.0 Nm (@85 rpm)\nBASE PRE-USCITA (Globale): CTL 49.2 | ATL 63.2 | TSB -14.1 | DOMS 37 | eW' 5gg 0.36\n--------------------------------------------------------------------------\nOBIETTIVO SEDUTA       : SGAMBATA RIGENERANTE (Z1 / Z2 AGILE)\nCARICO TARGET          : 46 - 57 waTSS (Target ideale: 57 waTSS)\nSTIMA LAVORO & CONSUMO : ~1311 kJ (~1311 kcal)\nINDICAZIONE IN SELLA   : In sella: ~1h 50m @ 190-215 W xPower (0 cicli W', 90-95 rpm agili) | ⚡ ~1311 kJ (~1311 kcal)\nZONA & CADENZA TARGET  : Z1-Z2 bassa (190-215 W)  |  90-98 rpm agili (bassa coppia < 30 Nm)\n--------------------------------------------------------------------------\nSTRUTTURA PRATICA CONSIGLIATA (Pronta per Garmin / Ciclocomputer):\n  • Durata totale: ~110 min continui in pianura o su rulli.\n  • Intensita' target: 182-219 W (Z1 / Z2 molto leggera).\n  • Cadenza & Coppia: 90-98 rpm agili, mantenendo la coppia sempre sotto 29 Nm.\n  • Regola d'oro: zero fuorisoglia sui cavalcavia; se i battiti salgono, scala rapporto.\n--------------------------------------------------------------------------\nOPZIONE PALESTRA / CROSS-TRAINING ODIERNA:\n  Alternativa Palestra (Sconsigliata): DOMS a 37 o fatica sistemica elevata (TSB -14.1, ACWR 1.29). Limitati a 15' di mobilita' articolare e stretching.\n--------------------------------------------------------------------------\nZONE DI POTENZA DI RIFERIMENTO (Calibrate su CP attiva):\n  • Z1 Recupero Attivo   (<55% CP)   :   0 - 201 W\n  • Z2 Fondo Aerobico    (55-75% CP) : 202 - 274 W\n  • Z3 Tempo / Medio     (75-90% CP) : 275 - 328 W\n  • Z4 Soglia / SS       (90-105% CP): 329 - 383 W\n  • Z5 VO2max            (105-120%): 384 - 438 W\n  • Z6 Capacita' Anaer.  (>120% CP)  : > 438 W\n\nZONE DI COPPIA BIOMECCANICA (Calibrate su τCP):\n  • T1 Agile (<85% τCP)  : < 34.9 Nm   |  T2 Naturale (85-105%) : 34.9 - 43.1 Nm\n  • T3 Forza (105-125%)  : 43.1 - 51.2 Nm  |  T4 Max Torque (>125%) : > 51.2 Nm\n--------------------------------------------------------------------------\nANALISI FISIOLOGICA DEL COACH:\n  • Budget CTL (49.2, finestra nDec 3g): margine per 46-57 waTSS (domani TSB -13.0, ACWR 1.26, Ramp +3.2).\n  • Coda Deriva Residua (2g fa, nDec% normalizzato (Indoor: +10.6% → +8.1% eff.)): HIIT massimale bloccato, sbloccato Doppio Binario (Qualita' Sweet Spot controllata oppure Volume Z2 costante).\n  • Freno Muscolare attivo (-25%): DOMS Gambe a 37.\n  • Obiettivo rigenerante: ossigenazione muscolare senza intaccare W' o glicogeno.\n--------------------------------------------------------------------------\nPROIEZIONE FINE GIORNATA IN BASE ALLO SCENARIO SCELTO OGGI (TSB = Domani):\n  Scenario Oggi          |   CTL |   ATL | TSB Dom |  Ramp | ACWR | Mon. | DOMS\n  ------------------------------------------------------------------------\n  1. Riposo (0)          |  48.0 |  54.2 |    -6.2 |  +1.9 | 1.13 | 1.19 |   37\n  2. Solo Bici (57 waTSS) |  49.3 |  62.3 |   -13.0 |  +3.2 | 1.26 | 1.51 |   37\n  3-4. Palestra / Doppia : Sconsigliata oggi (DOMS o fatica sistemica elevati).\n=========================================================================="
 }
