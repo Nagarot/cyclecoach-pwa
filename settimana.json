@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "type": "weekly",
-  "updated_at": "2026-12-07 23:43",
+  "updated_at": "2026-12-07 23:47",
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
   "today": "2026-12-07",
@@ -19,17 +19,17 @@
   },
   "summary": {
     "hours_done": 0.0,
-    "hours_planned": 6.14,
-    "hours_total": 6.14,
-    "hours_remaining": 0.86,
-    "watss_total": 381.8,
-    "kj_total": 5771,
+    "hours_planned": 7.36,
+    "hours_total": 7.36,
+    "hours_remaining": -0.36,
+    "watss_total": 430.5,
+    "kj_total": 5719,
     "asymptotic_ctl_min": 50,
     "asymptotic_ctl_max": 62,
     "ctl_start": 51.2,
-    "ctl_end": 51.5,
-    "atl_end": 55.3,
-    "tsb_end": -3.7,
+    "ctl_end": 52.1,
+    "atl_end": 59.9,
+    "tsb_end": -7.9,
     "acwr_max": 1.47
   },
   "days": [
@@ -345,25 +345,25 @@
       "day_label": "Gio 10/12",
       "status": "PLAN",
       "is_today": false,
-      "type_label": "Torque T3 + Fondo Z2",
-      "color": "#D35400",
-      "hours": 1.03,
-      "total_min": 62,
-      "watss": 67.1,
-      "kj": 972,
-      "w_cyc": 0.49,
+      "type_label": "Sweet Spot + Fondo Z2",
+      "color": "#F39C12",
+      "hours": 1.08,
+      "total_min": 65,
+      "watss": 74.9,
+      "kj": 1058,
+      "w_cyc": 0.48,
       "blocks": [
         {
-          "id": "TORQUE_T3",
-          "label": "Torque T3",
-          "qty": 3,
-          "unit": "x8'",
-          "minutes": 32,
-          "color": "#D35400",
-          "watss": 43.1,
-          "kj": 534,
-          "w_cyc": 0.45,
-          "recipe": "3x 8' T3 / 4' agile @ 307-328W (44-51Nm, 60-66rpm)"
+          "id": "SS",
+          "label": "Sweet Spot",
+          "qty": 2,
+          "unit": "x15'",
+          "minutes": 35,
+          "color": "#F39C12",
+          "watss": 50.9,
+          "kj": 620,
+          "w_cyc": 0.44,
+          "recipe": "2x 15' SS / 5' rec @ 321-347W (82-88 rpm)"
         },
         {
           "id": "Z2",
@@ -378,7 +378,7 @@
           "recipe": "30m @ 234-266W (85-92 rpm)"
         }
       ],
-      "note": "2 blocchi • eW' +0.49",
+      "note": "2 blocchi • eW' +0.48",
       "warning": null,
       "morning": {
         "ctl": 53.2,
@@ -389,12 +389,12 @@
         "ndec": -12.82
       },
       "closing": {
-        "ctl": 53.5,
-        "atl": 73.2,
-        "tsb_tomorrow": -19.7,
-        "acwr": 1.37,
-        "ramp": 4.5,
-        "doms": 20
+        "ctl": 53.7,
+        "atl": 74.3,
+        "tsb_tomorrow": -20.6,
+        "acwr": 1.38,
+        "ramp": 4.6,
+        "doms": 13
       },
       "cap_info": {
         "level": "Spinto",
@@ -403,8 +403,8 @@
         "max_safe_watss": 132,
         "limiters": [
           "ACWR",
-          "Ramp",
-          "TSB"
+          "TSB",
+          "Ramp"
         ],
         "deriva_state": "NONE",
         "semaphores": [
@@ -454,39 +454,52 @@
       "date": "2026-12-11",
       "day_name": "Ven",
       "day_label": "Ven 11/12",
-      "status": "REST",
+      "status": "PLAN",
       "is_today": false,
-      "type_label": "Riposo",
-      "color": "#7F8C8D",
-      "hours": 0.0,
-      "total_min": 0,
-      "watss": 0.0,
+      "type_label": "Palestra",
+      "color": "#9B59B6",
+      "hours": 1.25,
+      "total_min": 75,
+      "watss": 60.0,
       "kj": 0,
       "w_cyc": 0.0,
-      "blocks": [],
-      "note": "Riposo completo (0 waTSS)",
+      "blocks": [
+        {
+          "id": "PALESTRA",
+          "label": "Palestra",
+          "qty": 75,
+          "unit": "min",
+          "minutes": 75,
+          "color": "#9B59B6",
+          "watss": 60.0,
+          "kj": 0,
+          "w_cyc": 0.0,
+          "recipe": "75' Forza Gambe + Core (~60 Eq, +15 DOMS)"
+        }
+      ],
+      "note": "1 blocco • eW' +0.00",
       "warning": null,
       "morning": {
-        "ctl": 53.5,
-        "atl": 73.2,
-        "tsb": -19.7,
-        "doms": 13,
-        "ew_5d": 1.71,
+        "ctl": 53.7,
+        "atl": 74.3,
+        "tsb": -20.6,
+        "doms": 9,
+        "ew_5d": 1.7,
         "ndec": null
       },
       "closing": {
-        "ctl": 52.3,
-        "atl": 62.8,
-        "tsb_tomorrow": -10.5,
-        "acwr": 1.2,
-        "ramp": 3.5,
-        "doms": 13
+        "ctl": 53.3,
+        "atl": 72.3,
+        "tsb_tomorrow": -19.0,
+        "acwr": 1.36,
+        "ramp": 4.5,
+        "doms": 24
       },
       "cap_info": {
         "level": "Spinto",
         "profile_used": "Aggressivo",
-        "floor_watss": 35,
-        "max_safe_watss": 144,
+        "floor_watss": 0,
+        "max_safe_watss": 138,
         "limiters": [
           "ACWR",
           "Ramp",
@@ -496,118 +509,9 @@
         "semaphores": [
           {
             "key": "TSB",
-            "val": "-20",
+            "val": "-21",
             "state": "YELLOW",
             "color": "#F39C12"
-          },
-          {
-            "key": "DOMS",
-            "val": "13",
-            "state": "GREEN",
-            "color": "#2ECC71"
-          },
-          {
-            "key": "eW'",
-            "val": "1.7/1.6",
-            "state": "RED",
-            "color": "#E04F5F"
-          },
-          {
-            "key": "nDec",
-            "val": "N/D",
-            "state": "GREEN",
-            "color": "#2ECC71"
-          },
-          {
-            "key": "ACWR",
-            "val": "1.37",
-            "state": "YELLOW",
-            "color": "#F39C12"
-          }
-        ],
-        "caps": {
-          "Z2": 3.0,
-          "TEMPO": 2.5,
-          "SS": 1.75,
-          "HIIT": 0.0,
-          "HYBRID": 2.5,
-          "PALESTRA": "Stop"
-        }
-      }
-    },
-    {
-      "index": 5,
-      "date": "2026-12-12",
-      "day_name": "Sab",
-      "day_label": "Sab 12/12",
-      "status": "PLAN",
-      "is_today": false,
-      "type_label": "Sweet Spot + Fondo Z2",
-      "color": "#F39C12",
-      "hours": 1.08,
-      "total_min": 65,
-      "watss": 74.9,
-      "kj": 1058,
-      "w_cyc": 0.48,
-      "blocks": [
-        {
-          "id": "SS",
-          "label": "Sweet Spot",
-          "qty": 2,
-          "unit": "x15'",
-          "minutes": 35,
-          "color": "#F39C12",
-          "watss": 50.9,
-          "kj": 620,
-          "w_cyc": 0.44,
-          "recipe": "2x 15' SS / 5' rec @ 321-347W (82-88 rpm)"
-        },
-        {
-          "id": "Z2",
-          "label": "Fondo Z2",
-          "qty": 30,
-          "unit": "min",
-          "minutes": 30,
-          "color": "#3B8ED0",
-          "watss": 23.9,
-          "kj": 438,
-          "w_cyc": 0.04,
-          "recipe": "30m @ 234-266W (85-92 rpm)"
-        }
-      ],
-      "note": "2 blocchi • eW' +0.48",
-      "warning": null,
-      "morning": {
-        "ctl": 52.3,
-        "atl": 62.8,
-        "tsb": -10.5,
-        "doms": 9,
-        "ew_5d": 1.67,
-        "ndec": null
-      },
-      "closing": {
-        "ctl": 52.8,
-        "atl": 64.5,
-        "tsb_tomorrow": -11.7,
-        "acwr": 1.22,
-        "ramp": 2.3,
-        "doms": 13
-      },
-      "cap_info": {
-        "level": "Spinto",
-        "profile_used": "Aggressivo",
-        "floor_watss": 34,
-        "max_safe_watss": 212,
-        "limiters": [
-          "ACWR"
-        ],
-        "deriva_state": "NONE",
-        "semaphores": [
-          {
-            "key": "TSB",
-            "val": "-11",
-            "state": "GREEN",
-            "color": "#2ECC71"
           },
           {
             "key": "DOMS",
@@ -629,18 +533,127 @@
           },
           {
             "key": "ACWR",
-            "val": "1.20",
-            "state": "GREEN",
-            "color": "#2ECC71"
+            "val": "1.38",
+            "state": "YELLOW",
+            "color": "#F39C12"
           }
         ],
         "caps": {
-          "Z2": 4.5,
-          "TEMPO": 3.5,
-          "SS": 2.5,
+          "Z2": 2.75,
+          "TEMPO": 2.25,
+          "SS": 1.75,
           "HIIT": 0.0,
-          "HYBRID": 3.75,
-          "PALESTRA": "Forza"
+          "HYBRID": 2.25,
+          "PALESTRA": "Stop"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "date": "2026-12-12",
+      "day_name": "Sab",
+      "day_label": "Sab 12/12",
+      "status": "PLAN",
+      "is_today": false,
+      "type_label": "Tempo Z3 + Fondo Z2",
+      "color": "#1ABC9C",
+      "hours": 1.0,
+      "total_min": 60,
+      "watss": 55.8,
+      "kj": 920,
+      "w_cyc": 0.15,
+      "blocks": [
+        {
+          "id": "TEMPO",
+          "label": "Tempo Z3",
+          "qty": 30,
+          "unit": "min",
+          "minutes": 30,
+          "color": "#1ABC9C",
+          "watss": 31.8,
+          "kj": 482,
+          "w_cyc": 0.11,
+          "recipe": "30m @ 270-303W (82-90 rpm)"
+        },
+        {
+          "id": "Z2",
+          "label": "Fondo Z2",
+          "qty": 30,
+          "unit": "min",
+          "minutes": 30,
+          "color": "#3B8ED0",
+          "watss": 23.9,
+          "kj": 438,
+          "w_cyc": 0.04,
+          "recipe": "30m @ 234-266W (85-92 rpm)"
+        }
+      ],
+      "note": "2 blocchi • eW' +0.15",
+      "warning": null,
+      "morning": {
+        "ctl": 53.3,
+        "atl": 72.3,
+        "tsb": -19.0,
+        "doms": 16,
+        "ew_5d": 1.66,
+        "ndec": null
+      },
+      "closing": {
+        "ctl": 53.4,
+        "atl": 69.9,
+        "tsb_tomorrow": -16.6,
+        "acwr": 1.31,
+        "ramp": 2.9,
+        "doms": 18
+      },
+      "cap_info": {
+        "level": "Spinto",
+        "profile_used": "Aggressivo",
+        "floor_watss": 35,
+        "max_safe_watss": 150,
+        "limiters": [
+          "ACWR"
+        ],
+        "deriva_state": "NONE",
+        "semaphores": [
+          {
+            "key": "TSB",
+            "val": "-19",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          },
+          {
+            "key": "DOMS",
+            "val": "16",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          },
+          {
+            "key": "eW'",
+            "val": "1.7/1.6",
+            "state": "RED",
+            "color": "#E04F5F"
+          },
+          {
+            "key": "nDec",
+            "val": "N/D",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "ACWR",
+            "val": "1.36",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          }
+        ],
+        "caps": {
+          "Z2": 3.0,
+          "TEMPO": 2.5,
+          "SS": 2.0,
+          "HIIT": 0.0,
+          "HYBRID": 2.5,
+          "PALESTRA": "Stop"
         }
       }
     },
@@ -662,26 +675,26 @@
       "note": "Riposo completo (0 waTSS)",
       "warning": null,
       "morning": {
-        "ctl": 52.8,
-        "atl": 64.5,
-        "tsb": -11.7,
-        "doms": 9,
-        "ew_5d": 2.15,
+        "ctl": 53.4,
+        "atl": 69.9,
+        "tsb": -16.6,
+        "doms": 12,
+        "ew_5d": 1.81,
         "ndec": null
       },
       "closing": {
-        "ctl": 51.5,
-        "atl": 55.3,
-        "tsb_tomorrow": -3.7,
-        "acwr": 1.07,
-        "ramp": 0.4,
-        "doms": 9
+        "ctl": 52.1,
+        "atl": 59.9,
+        "tsb_tomorrow": -7.9,
+        "acwr": 1.15,
+        "ramp": 0.9,
+        "doms": 12
       },
       "cap_info": {
         "level": "Spinto",
         "profile_used": "Aggressivo",
-        "floor_watss": 34,
-        "max_safe_watss": 204,
+        "floor_watss": 35,
+        "max_safe_watss": 168,
         "limiters": [
           "ACWR"
         ],
@@ -689,19 +702,19 @@
         "semaphores": [
           {
             "key": "TSB",
-            "val": "-12",
+            "val": "-17",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "DOMS",
-            "val": "9",
+            "val": "12",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "eW'",
-            "val": "2.2/1.6",
+            "val": "1.8/1.6",
             "state": "RED",
             "color": "#E04F5F"
           },
@@ -713,18 +726,18 @@
           },
           {
             "key": "ACWR",
-            "val": "1.22",
-            "state": "GREEN",
-            "color": "#2ECC71"
+            "val": "1.31",
+            "state": "YELLOW",
+            "color": "#F39C12"
           }
         ],
         "caps": {
-          "Z2": 4.25,
-          "TEMPO": 3.5,
-          "SS": 2.5,
+          "Z2": 3.5,
+          "TEMPO": 2.75,
+          "SS": 2.25,
           "HIIT": 0.0,
-          "HYBRID": 3.5,
-          "PALESTRA": "Forza"
+          "HYBRID": 3.0,
+          "PALESTRA": "Up/Core"
         }
       }
     }
