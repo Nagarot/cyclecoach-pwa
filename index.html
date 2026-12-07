@@ -99,6 +99,26 @@
     .meta-row strong { color: var(--text); }
     ul.steps { margin: 0; padding-left: 18px; }
     ul.steps li { margin-bottom: 7px; font-size: 13.5px; }
+    .opt-card {
+      background: #141820; border: 1px solid var(--border); border-left: 3px solid var(--blue);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .opt-card.opt-b { border-left-color: var(--purple); margin-bottom: 0; }
+    .opt-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 5px;
+    }
+    .opt-tag {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
+      padding: 2px 8px; border-radius: 999px; background: var(--blue); color: #fff;
+    }
+    .opt-card.opt-b .opt-tag { background: var(--purple); }
+    .opt-sys { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .opt-name { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .opt-note {
+      font-size: 12px; color: #C5D0E0; background: #1C212B;
+      border-radius: 7px; padding: 6px 9px; margin-bottom: 8px;
+    }
     .gym-box {
       border-left: 3px solid var(--green); background: #141820;
       border-radius: 8px; padding: 10px 12px; font-size: 13px;
@@ -204,6 +224,28 @@
       activeTab = tab;
       updateTabButtons();
       renderActiveTab();
+    }
+
+    function renderWorkoutOptions(opts, fallbackSteps) {
+      if (opts && opts.length > 1) {
+        return opts.map((o, idx) => {
+          const steps = (o.steps || []).map(s => `<li>${esc(s.replace(/^[•*-]\s*/, ''))}</li>`).join('');
+          const noteHtml = o.focus_note ? `<div class="opt-note"><strong>Cosa allena:</strong> ${esc(o.focus_note)}</div>` : '';
+          return `
+            <div class="opt-card ${idx === 1 ? 'opt-b' : ''}">
+              <div class="opt-hdr">
+                <span class="opt-tag">${esc(o.tag || (idx === 0 ? 'OPZIONE A' : 'OPZIONE B'))}</span>
+                <span class="opt-sys">${esc(o.system || '')}</span>
+              </div>
+              <div class="opt-name">${esc(o.name || '')}</div>
+              ${noteHtml}
+              ${renderWorkoutOptions(day.workout_options, day.structure)}
+            </div>
+          `;
+        }).join('');
+      }
+      const list = (opts && opts.length === 1 && opts[0].steps) ? opts[0].steps : (fallbackSteps || []);
+      return `<ul class="steps">${list.map(line => `<li>${esc(line.replace(/^[•*-]\s*/, ''))}</li>`).join('')}</ul>`;
     }
 
     function renderZonesSection(zPow, zTrq, stats) {
@@ -312,8 +354,8 @@
         </div>
 
         <div class="card">
-          <div class="card-title">Struttura Pratica in Sella</div>
-          <ul class="steps">${stepsHtml}</ul>
+          <div class="card-title">${(d.workout_options && d.workout_options.length > 1) ? 'Struttura Pratica — Scegli Opzione A oppure B' : 'Struttura Pratica in Sella'}</div>
+          ${renderWorkoutOptions(d.workout_options, d.structure)}
         </div>
 
         ${gymHtml}
