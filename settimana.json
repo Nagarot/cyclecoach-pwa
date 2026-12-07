@@ -1,0 +1,705 @@
+{
+  "schema_version": 2,
+  "type": "weekly",
+  "updated_at": "2026-12-07 20:28",
+  "week_start": "2026-12-07",
+  "week_end": "2026-12-13",
+  "today": "2026-12-07",
+  "pmc_mode": "Globale",
+  "load_lbl": "waTSS",
+  "level": "Standard",
+  "budget_hours": 10.0,
+  "athlete_stats": {
+    "cp_w": 375,
+    "w_kg": 3.61,
+    "w_prime_kj": 26.5,
+    "peso_kg": 104.0,
+    "tau_cp_nm": 42.1,
+    "rpm_rif": 85
+  },
+  "summary": {
+    "hours_done": 0.0,
+    "hours_planned": 7.25,
+    "hours_total": 7.25,
+    "hours_remaining": 2.75,
+    "watss_total": 429.4,
+    "kj_total": 6015,
+    "asymptotic_ctl_min": 71,
+    "asymptotic_ctl_max": 89,
+    "ctl_start": 48.4,
+    "ctl_end": 50.0,
+    "atl_end": 66.2,
+    "tsb_end": -16.2,
+    "acwr_max": 1.54
+  },
+  "days": [
+    {
+      "index": 0,
+      "date": "2026-12-07",
+      "day_name": "Lun",
+      "day_label": "Lun 07/12",
+      "status": "AUTO",
+      "is_today": true,
+      "type": "REST",
+      "type_label": "Riposo",
+      "color": "#7F8C8D",
+      "zone_hint": "Riposo completo (0 waTSS)",
+      "hours": 0.0,
+      "watss": 0.0,
+      "kj": 0,
+      "note": "Riposo completo (0 waTSS)",
+      "warning": null,
+      "morning": {
+        "ctl": 48.4,
+        "atl": 70.7,
+        "tsb": -22.3,
+        "doms": 4,
+        "ew_5d": 0.4,
+        "ndec": 2.4
+      },
+      "closing": {
+        "ctl": 47.2,
+        "atl": 60.6,
+        "tsb_tomorrow": -13.3,
+        "acwr": 1.28,
+        "ramp": 3.5,
+        "doms": 4
+      },
+      "cap_info": {
+        "level": "Standard",
+        "profile_used": "Medio",
+        "floor_watss": 0,
+        "max_safe_watss": 0,
+        "limiters": [
+          "90gg consec."
+        ],
+        "deriva_state": "NONE",
+        "semaphores": [
+          {
+            "key": "TSB",
+            "val": "-22",
+            "state": "RED",
+            "color": "#E04F5F"
+          },
+          {
+            "key": "DOMS",
+            "val": "4",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "eW'",
+            "val": "0.4/1.6",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "nDec",
+            "val": "+2.4%",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "ACWR",
+            "val": "1.46",
+            "state": "RED",
+            "color": "#E04F5F"
+          }
+        ],
+        "caps": {
+          "Z2": 0.0,
+          "TEMPO": 0.0,
+          "SS": 0.0,
+          "HIIT": 0.0,
+          "HYBRID": 0.0,
+          "PALESTRA": "Stop"
+        }
+      }
+    },
+    {
+      "index": 1,
+      "date": "2026-12-08",
+      "day_name": "Mar",
+      "day_label": "Mar 08/12",
+      "status": "MANUAL",
+      "is_today": false,
+      "type": "TEMPO",
+      "type_label": "Tempo Z3",
+      "color": "#1ABC9C",
+      "zone_hint": "Z2 alta / Z3 (72-82% CP)",
+      "hours": 3.0,
+      "watss": 173.1,
+      "kj": 2854,
+      "note": "Forzato manualmente",
+      "warning": "⚠ ACWR 1.54 > 1.32 | Ramp +5.7 > +5.5",
+      "morning": {
+        "ctl": 47.2,
+        "atl": 60.6,
+        "tsb": -13.3,
+        "doms": 3,
+        "ew_5d": 0.32,
+        "ndec": 2.4
+      },
+      "closing": {
+        "ctl": 50.2,
+        "atl": 77.3,
+        "tsb_tomorrow": -27.0,
+        "acwr": 1.54,
+        "ramp": 5.7,
+        "doms": 7
+      },
+      "cap_info": {
+        "level": "Standard",
+        "profile_used": "Medio",
+        "floor_watss": 0,
+        "max_safe_watss": 20,
+        "limiters": [
+          "Monotonia",
+          "ACWR",
+          "Ramp",
+          "TSB"
+        ],
+        "deriva_state": "NONE",
+        "semaphores": [
+          {
+            "key": "TSB",
+            "val": "-13",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "DOMS",
+            "val": "3",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "eW'",
+            "val": "0.3/1.6",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "nDec",
+            "val": "+2.4%",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "ACWR",
+            "val": "1.28",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          }
+        ],
+        "caps": {
+          "Z2": 0.0,
+          "TEMPO": 0.0,
+          "SS": 0.0,
+          "HIIT": 0.0,
+          "HYBRID": 0.0,
+          "PALESTRA": "Forza"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "date": "2026-12-09",
+      "day_name": "Mer",
+      "day_label": "Mer 09/12",
+      "status": "AUTO",
+      "is_today": false,
+      "type": "REST",
+      "type_label": "Riposo",
+      "color": "#7F8C8D",
+      "zone_hint": "Riposo completo (0 waTSS)",
+      "hours": 0.0,
+      "watss": 0.0,
+      "kj": 0,
+      "note": "Auto-riposo (ACWR/Ramp)",
+      "warning": null,
+      "morning": {
+        "ctl": 50.2,
+        "atl": 76.6,
+        "tsb": -26.4,
+        "doms": 5,
+        "ew_5d": 0.68,
+        "ndec": 2.4
+      },
+      "closing": {
+        "ctl": 49.0,
+        "atl": 65.7,
+        "tsb_tomorrow": -16.7,
+        "acwr": 1.34,
+        "ramp": 3.7,
+        "doms": 5
+      },
+      "cap_info": {
+        "level": "Standard",
+        "profile_used": "Medio",
+        "floor_watss": 0,
+        "max_safe_watss": 0,
+        "limiters": [
+          "ACWR",
+          "Ramp",
+          "TSB"
+        ],
+        "deriva_state": "NONE",
+        "semaphores": [
+          {
+            "key": "TSB",
+            "val": "-26",
+            "state": "RED",
+            "color": "#E04F5F"
+          },
+          {
+            "key": "DOMS",
+            "val": "5",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "eW'",
+            "val": "0.7/1.6",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "nDec",
+            "val": "+2.4%",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "ACWR",
+            "val": "1.53",
+            "state": "RED",
+            "color": "#E04F5F"
+          }
+        ],
+        "caps": {
+          "Z2": 0.0,
+          "TEMPO": 0.0,
+          "SS": 0.0,
+          "HIIT": 0.0,
+          "HYBRID": 0.0,
+          "PALESTRA": "Stop"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "date": "2026-12-10",
+      "day_name": "Gio",
+      "day_label": "Gio 10/12",
+      "status": "AUTO",
+      "is_today": false,
+      "type": "PALESTRA",
+      "type_label": "Palestra",
+      "color": "#E67E22",
+      "zone_hint": "Forza Gambe / Upper+Core",
+      "hours": 1.0,
+      "watss": 48.0,
+      "kj": 0,
+      "note": "Solo Upper/Core (DOMS medi)",
+      "warning": null,
+      "morning": {
+        "ctl": 49.0,
+        "atl": 65.7,
+        "tsb": -16.7,
+        "doms": 3,
+        "ew_5d": 0.6,
+        "ndec": 2.4
+      },
+      "closing": {
+        "ctl": 48.6,
+        "atl": 63.2,
+        "tsb_tomorrow": -14.6,
+        "acwr": 1.3,
+        "ramp": 2.4,
+        "doms": 15
+      },
+      "cap_info": {
+        "level": "Standard",
+        "profile_used": "Medio",
+        "floor_watss": 32,
+        "max_safe_watss": 60,
+        "limiters": [
+          "ACWR",
+          "TSB",
+          "Ramp"
+        ],
+        "deriva_state": "NONE",
+        "semaphores": [
+          {
+            "key": "TSB",
+            "val": "-17",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          },
+          {
+            "key": "DOMS",
+            "val": "3",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "eW'",
+            "val": "0.6/1.6",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "nDec",
+            "val": "+2.4%",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "ACWR",
+            "val": "1.34",
+            "state": "RED",
+            "color": "#E04F5F"
+          }
+        ],
+        "caps": {
+          "Z2": 1.0,
+          "TEMPO": 0.75,
+          "SS": 0.5,
+          "HIIT": 0.0,
+          "HYBRID": 0.75,
+          "PALESTRA": "Up/Core"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "date": "2026-12-11",
+      "day_name": "Ven",
+      "day_label": "Ven 11/12",
+      "status": "AUTO",
+      "is_today": false,
+      "type": "SS",
+      "type_label": "SS / Soglia",
+      "color": "#F39C12",
+      "zone_hint": "Sweet Spot / Over-Under (88-107% CP)",
+      "hours": 0.75,
+      "watss": 57.0,
+      "kj": 781,
+      "note": "HIIT-> SS (semafori) | Durata tarata a 0.75h (tetto Standard)",
+      "warning": null,
+      "morning": {
+        "ctl": 48.6,
+        "atl": 63.2,
+        "tsb": -14.6,
+        "doms": 10,
+        "ew_5d": 0.52,
+        "ndec": null
+      },
+      "closing": {
+        "ctl": 48.8,
+        "atl": 62.6,
+        "tsb_tomorrow": -13.8,
+        "acwr": 1.28,
+        "ramp": 1.9,
+        "doms": 12
+      },
+      "cap_info": {
+        "level": "Standard",
+        "profile_used": "Medio",
+        "floor_watss": 32,
+        "max_safe_watss": 74,
+        "limiters": [
+          "ACWR",
+          "TSB",
+          "Ramp"
+        ],
+        "deriva_state": "NONE",
+        "semaphores": [
+          {
+            "key": "TSB",
+            "val": "-15",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          },
+          {
+            "key": "DOMS",
+            "val": "10",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "eW'",
+            "val": "0.5/1.6",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "nDec",
+            "val": "N/D",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "ACWR",
+            "val": "1.30",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          }
+        ],
+        "caps": {
+          "Z2": 1.5,
+          "TEMPO": 1.0,
+          "SS": 0.75,
+          "HIIT": 0.0,
+          "HYBRID": 1.0,
+          "PALESTRA": "Up/Core"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "date": "2026-12-12",
+      "day_name": "Sab",
+      "day_label": "Sab 12/12",
+      "status": "AUTO",
+      "is_today": false,
+      "type": "TEMPO",
+      "type_label": "Tempo Z3",
+      "color": "#1ABC9C",
+      "zone_hint": "Z2 alta / Z3 (72-82% CP)",
+      "hours": 1.25,
+      "watss": 75.5,
+      "kj": 1189,
+      "note": "Durata tarata a 1.2h (tetto Standard)",
+      "warning": null,
+      "morning": {
+        "ctl": 48.8,
+        "atl": 62.3,
+        "tsb": -13.5,
+        "doms": 8,
+        "ew_5d": 0.83,
+        "ndec": null
+      },
+      "closing": {
+        "ctl": 49.4,
+        "atl": 64.5,
+        "tsb_tomorrow": -15.1,
+        "acwr": 1.31,
+        "ramp": 1.8,
+        "doms": 11
+      },
+      "cap_info": {
+        "level": "Standard",
+        "profile_used": "Medio",
+        "floor_watss": 32,
+        "max_safe_watss": 84,
+        "limiters": [
+          "ACWR",
+          "TSB",
+          "Ramp"
+        ],
+        "deriva_state": "NONE",
+        "semaphores": [
+          {
+            "key": "TSB",
+            "val": "-14",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "DOMS",
+            "val": "8",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "eW'",
+            "val": "0.8/1.6",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "nDec",
+            "val": "N/D",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "ACWR",
+            "val": "1.28",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          }
+        ],
+        "caps": {
+          "Z2": 1.75,
+          "TEMPO": 1.25,
+          "SS": 1.0,
+          "HIIT": 0.75,
+          "HYBRID": 1.25,
+          "PALESTRA": "Forza"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "date": "2026-12-13",
+      "day_name": "Dom",
+      "day_label": "Dom 13/12",
+      "status": "AUTO",
+      "is_today": false,
+      "type": "HYBRID",
+      "type_label": "Ibrida Q+Z2",
+      "color": "#9B59B6",
+      "zone_hint": "Blocco SS/OU + volume Z2",
+      "hours": 1.25,
+      "watss": 75.8,
+      "kj": 1191,
+      "note": "Durata tarata a 1.2h (tetto Standard)",
+      "warning": null,
+      "morning": {
+        "ctl": 49.4,
+        "atl": 64.2,
+        "tsb": -14.8,
+        "doms": 7,
+        "ew_5d": 1.18,
+        "ndec": null
+      },
+      "closing": {
+        "ctl": 50.0,
+        "atl": 66.2,
+        "tsb_tomorrow": -16.2,
+        "acwr": 1.32,
+        "ramp": 1.6,
+        "doms": 10
+      },
+      "cap_info": {
+        "level": "Standard",
+        "profile_used": "Medio",
+        "floor_watss": 32,
+        "max_safe_watss": 76,
+        "limiters": [
+          "ACWR",
+          "TSB",
+          "Ramp"
+        ],
+        "deriva_state": "NONE",
+        "semaphores": [
+          {
+            "key": "TSB",
+            "val": "-15",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "DOMS",
+            "val": "7",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "eW'",
+            "val": "1.2/1.6",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "nDec",
+            "val": "N/D",
+            "state": "GREEN",
+            "color": "#2ECC71"
+          },
+          {
+            "key": "ACWR",
+            "val": "1.30",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          }
+        ],
+        "caps": {
+          "Z2": 1.5,
+          "TEMPO": 1.25,
+          "SS": 0.75,
+          "HIIT": 0.5,
+          "HYBRID": 1.25,
+          "PALESTRA": "Forza"
+        }
+      }
+    }
+  ],
+  "zones_power": [
+    {
+      "code": "Z1",
+      "name": "Recupero Attivo",
+      "pct": "<55% CP",
+      "range": "0 - 206 W",
+      "color": "#7F8C8D"
+    },
+    {
+      "code": "Z2",
+      "name": "Fondo Aerobico",
+      "pct": "55-75% CP",
+      "range": "207 - 281 W",
+      "color": "#3B8ED0"
+    },
+    {
+      "code": "Z3",
+      "name": "Tempo / Medio",
+      "pct": "75-90% CP",
+      "range": "282 - 338 W",
+      "color": "#2ECC71"
+    },
+    {
+      "code": "Z4",
+      "name": "Soglia / Sweet Spot",
+      "pct": "90-105% CP",
+      "range": "339 - 394 W",
+      "color": "#F1C40F"
+    },
+    {
+      "code": "Z5",
+      "name": "VO2max",
+      "pct": "105-120% CP",
+      "range": "395 - 450 W",
+      "color": "#E67E22"
+    },
+    {
+      "code": "Z6",
+      "name": "Capacita' Anaerobica",
+      "pct": ">120% CP",
+      "range": "> 450 W",
+      "color": "#E04F5F"
+    }
+  ],
+  "zones_torque": [
+    {
+      "code": "T1",
+      "name": "Agile",
+      "pct": "<85% τCP",
+      "range": "< 35.8 Nm",
+      "color": "#2ECC71"
+    },
+    {
+      "code": "T2",
+      "name": "Naturale",
+      "pct": "85-105% τCP",
+      "range": "35.8 - 44.2 Nm",
+      "color": "#3B8ED0"
+    },
+    {
+      "code": "T3",
+      "name": "Forza Resistente",
+      "pct": "105-125% τCP",
+      "range": "44.2 - 52.6 Nm",
+      "color": "#F39C12"
+    },
+    {
+      "code": "T4",
+      "name": "Max Torque",
+      "pct": ">125% τCP",
+      "range": "> 52.6 Nm",
+      "color": "#E04F5F"
+    }
+  ]
+}

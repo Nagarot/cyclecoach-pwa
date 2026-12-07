@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#12151B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Cycling Coach" />
+  <meta name="apple-mobile-web-app-title" content="Plancia Sett." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Cycling Coach — Scheda &amp; Piano 3gg</title>
+  <title>Cycling Coach — Plancia Settimanale</title>
   <style>
     :root {
       --bg: #12151B;
@@ -32,127 +32,89 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 720px; margin: 0 auto; }
     header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 10px 4px 10px 4px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
+      gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 34px; height: 34px; border-radius: 8px; }
-    .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; }
     .sub-meta { font-size: 11px; color: var(--muted); }
     .btn-refresh {
       background: var(--card2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
+      border-radius: 10px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
-    .btn-refresh:active { transform: scale(0.97); }
-
-    /* Barra 2 Tab Fisse */
-    .tab-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #171B23; border: 1px solid var(--border);
-      border-radius: 12px; padding: 4px; margin-bottom: 10px;
-    }
-    .tab-btn {
-      background: transparent; color: var(--muted); border: none;
-      border-radius: 9px; padding: 9px 10px; font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: background 0.15s, color 0.15s;
-    }
-    .tab-btn.active-daily { background: var(--blue); color: #FFFFFF; }
-    .tab-btn.active-3gg { background: var(--purple); color: #FFFFFF; }
-
     .status-bar {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-      font-size: 11px; color: var(--muted); margin-bottom: 10px; padding: 0 2px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--muted); margin-bottom: 10px;
     }
     .pill {
       display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; background: var(--card2); color: var(--text);
+      font-size: 11px; font-weight: 700; background: var(--card2);
     }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
     }
     .card-title {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
-      text-transform: uppercase; color: var(--muted); margin: 0 0 8px 0;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
     }
-    .sem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .sem-item {
-      background: #141820; border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 10px; font-size: 12px; font-weight: 700; text-align: center;
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .kpi-box { background: #141820; border: 1px solid var(--border); border-radius: 10px; padding: 7px 6px; text-align: center; }
+    .kpi-box .k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
+    .kpi-box .v { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .bar-track { height: 7px; background: #141820; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .bar-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.3s; }
+    .meta-line { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .meta-line strong { color: var(--text); }
+
+    .day-card { border-left: 4px solid var(--blue); position: relative; }
+    .day-card.is-today { border-color: var(--blue); box-shadow: 0 0 0 1px rgba(59,142,208,0.45); }
+    .day-card.is-done { opacity: 0.88; }
+    .day-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .day-name { font-size: 14px; font-weight: 800; }
+    .badge {
+      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.4px;
     }
-    .target-title { font-size: 17px; font-weight: 800; margin: 0 0 4px 0; }
-    .target-dose { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
-    .practical-box {
-      background: #141820; border-left: 3px solid var(--blue); border-radius: 8px;
-      padding: 10px 12px; font-size: 13px; font-weight: 600; white-space: pre-line;
-      margin-bottom: 8px;
+    .b-done { background: #1E3A2F; color: #2ECC71; }
+    .b-auto { background: #1E2D3D; color: #5DADE2; }
+    .b-manual { background: #33223D; color: #C39BD3; }
+    .b-today { background: var(--blue); color: #fff; margin-left: 4px; }
+
+    .day-main { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .day-type { font-size: 15px; font-weight: 800; }
+    .day-nums { font-size: 13px; font-weight: 700; color: var(--text); }
+
+    .sem-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .sem-chip {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: #141820; border: 1px solid var(--border);
     }
-    .meta-row { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .meta-row strong { color: var(--text); }
-    ul.steps { margin: 0; padding-left: 18px; }
-    ul.steps li { margin-bottom: 7px; font-size: 13.5px; }
-    .opt-card {
-      background: #141820; border: 1px solid var(--border); border-left: 3px solid var(--blue);
-      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+    .caps-row {
+      font-size: 11px; color: var(--muted); background: #141820;
+      border-radius: 7px; padding: 5px 8px; margin-bottom: 6px;
     }
-    .opt-card.opt-b { border-left-color: var(--purple); margin-bottom: 0; }
-    .opt-hdr {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 6px; margin-bottom: 5px;
-    }
-    .opt-tag {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
-      padding: 2px 8px; border-radius: 999px; background: var(--blue); color: #fff;
-    }
-    .opt-card.opt-b .opt-tag { background: var(--purple); }
-    .opt-sys { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .opt-name { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-    .opt-note {
-      font-size: 12px; color: #C5D0E0; background: #1C212B;
-      border-radius: 7px; padding: 6px 9px; margin-bottom: 8px;
-    }
-    .gym-box {
-      border-left: 3px solid var(--green); background: #141820;
-      border-radius: 8px; padding: 10px 12px; font-size: 13px;
-    }
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 440px; }
-    th, td { padding: 7px 6px; text-align: center; border-bottom: 1px solid var(--border); }
-    th { font-size: 10px; text-transform: uppercase; color: var(--muted); }
-    td:first-child, th:first-child { text-align: left; font-weight: 700; }
-    tr.muted td { color: var(--muted); }
-    .zones-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .caps-row strong { color: var(--text); }
+    .day-note { font-size: 11.5px; color: #C5D0E0; margin-bottom: 4px; }
+    .day-warn { font-size: 11.5px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+    .day-foot { font-size: 11px; color: var(--muted); border-top: 1px solid #262C3A; padding-top: 5px; margin-top: 4px; }
+
+    details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--blue); list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    .zones-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
     .zone-chip {
       background: #141820; border: 1px solid var(--border); border-radius: 8px;
-      padding: 7px 9px; font-size: 12px; display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 8px; font-size: 11.5px; display: flex; justify-content: space-between;
     }
-    details summary {
-      cursor: pointer; font-size: 12px; font-weight: 700; color: var(--blue);
-      list-style: none; padding: 4px 0;
-    }
-    details summary::-webkit-details-marker { display: none; }
-    .day-card { border-top: 3px solid var(--blue); }
-    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-    .kpi-mini { background: #141820; border-radius: 10px; padding: 8px; text-align: center; }
-    .kpi-mini .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
-    .kpi-mini .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
     .empty-box {
       background: var(--card); border: 1px dashed var(--border); color: var(--muted);
-      border-radius: 14px; padding: 20px 16px; font-size: 13px; text-align: center;
-    }
-    .empty-box strong { color: var(--text); display: block; margin-bottom: 6px; font-size: 14px; }
-    .footer-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .btn-sec {
-      flex: 1; background: var(--card2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+      border-radius: 14px; padding: 20px; text-align: center; font-size: 13px;
     }
   </style>
 </head>
@@ -162,17 +124,12 @@
       <div class="brand">
         <img src="./icon.svg" alt="Icon" />
         <div>
-          <h1 id="hdr-title">Cycling Coach</h1>
+          <h1 id="hdr-title">Plancia Settimanale</h1>
           <div class="sub-meta" id="hdr-sub">Caricamento...</div>
         </div>
       </div>
-      <button class="btn-refresh" id="btn-refresh" onclick="refreshAll(true)">↻ Aggiorna</button>
+      <button class="btn-refresh" id="btn-refresh" onclick="loadWeek(true)">↻ Aggiorna</button>
     </header>
-
-    <nav class="tab-bar">
-      <button id="tab-daily" class="tab-btn" onclick="switchTab('daily')">📋 Scheda Oggi</button>
-      <button id="tab-3gg" class="tab-btn" onclick="switchTab('3gg')">📅 Piano 3gg</button>
-    </nav>
 
     <div class="status-bar">
       <span id="status-pill" class="pill">Connessione...</span>
@@ -186,20 +143,8 @@
     const params = new URLSearchParams(window.location.search);
     const athleteSlug = (params.get('atleta') || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
     const suffix = athleteSlug ? `_${athleteSlug}` : '';
-    const FILES = {
-      daily: `./scheda${suffix}.json`,
-      '3gg': `./piano3gg${suffix}.json`
-    };
-    const STORAGE_KEYS = {
-      daily: `cycling_coach_daily_${athleteSlug || 'default'}`,
-      '3gg': `cycling_coach_3gg_${athleteSlug || 'default'}`
-    };
-
-    let activeTab = (params.get('tab') === '3gg') ? '3gg' : 'daily';
-    const state = {
-      daily: { data: null, status: 'init', color: '#9AA5B6' },
-      '3gg': { data: null, status: 'init', color: '#9AA5B6' }
-    };
+    const DATA_FILE = `./settimana${suffix}.json`;
+    const STORAGE_KEY = `cycling_coach_week_${athleteSlug || 'default'}`;
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -207,274 +152,140 @@
       });
     }
 
-    function esc(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    function updateTabButtons() {
-      const bD = document.getElementById('tab-daily');
-      const b3 = document.getElementById('tab-3gg');
-      bD.className = 'tab-btn' + (activeTab === 'daily' ? ' active-daily' : '');
-      b3.className = 'tab-btn' + (activeTab === '3gg' ? ' active-3gg' : '');
+    function fmtH(h) {
+      if (!h || h <= 0) return '0h';
+      const mins = Math.round(h * 60);
+      const hh = Math.floor(mins / 60);
+      const mm = mins % 60;
+      return hh > 0 ? (mm > 0 ? `${hh}h${String(mm).padStart(2,'0')}` : `${hh}h`) : `${mm}m`;
     }
 
-    function switchTab(tab) {
-      activeTab = tab;
-      updateTabButtons();
-      renderActiveTab();
-    }
-
-    function renderWorkoutOptions(opts, fallbackSteps) {
-      if (opts && opts.length > 1) {
-        return opts.map((o, idx) => {
-          const steps = (o.steps || []).map(s => `<li>${esc(s.replace(/^[•*-]\s*/, ''))}</li>`).join('');
-          const noteHtml = o.focus_note ? `<div class="opt-note"><strong>Cosa allena:</strong> ${esc(o.focus_note)}</div>` : '';
-          return `
-            <div class="opt-card ${idx === 1 ? 'opt-b' : ''}">
-              <div class="opt-hdr">
-                <span class="opt-tag">${esc(o.tag || (idx === 0 ? 'OPZIONE A' : 'OPZIONE B'))}</span>
-                <span class="opt-sys">${esc(o.system || '')}</span>
-              </div>
-              <div class="opt-name">${esc(o.name || '')}</div>
-              ${noteHtml}
-              ${renderWorkoutOptions(day.workout_options, day.structure)}
-            </div>
-          `;
-        }).join('');
-      }
-      const list = (opts && opts.length === 1 && opts[0].steps) ? opts[0].steps : (fallbackSteps || []);
-      return `<ul class="steps">${list.map(line => `<li>${esc(line.replace(/^[•*-]\s*/, ''))}</li>`).join('')}</ul>`;
-    }
-
-    function renderZonesSection(zPow, zTrq, stats) {
-      if ((!zPow || !zPow.length) && (!zTrq || !zTrq.length)) return '';
-      const powHtml = (zPow || []).map(z =>
-        `<div class="zone-chip"><span style="color:${esc(z.color)};font-weight:800">${esc(z.code)}</span><span>${esc(z.range)}</span></div>`
-      ).join('');
-      const trqHtml = (zTrq || []).map(z =>
-        `<div class="zone-chip"><span style="color:${esc(z.color)};font-weight:800">${esc(z.code)}</span><span>${esc(z.range)}</span></div>`
-      ).join('');
-      return `
-        <div class="card">
-          <details>
-            <summary>▸ Zone Potenza (CP ${esc(stats.cp_w)}W) &amp; Coppia (τCP ${esc(stats.tau_cp_nm)} Nm)</summary>
-            <div style="margin-top:10px">
-              <div class="card-title">Zone di Potenza</div>
-              <div class="zones-grid" style="margin-bottom:10px">${powHtml}</div>
-              <div class="card-title">Zone di Coppia (@${esc(stats.rpm_rif)} rpm)</div>
-              <div class="zones-grid">${trqHtml}</div>
-            </div>
-          </details>
-        </div>
-      `;
-    }
-
-    function renderDailyHtml(d) {
+    function renderWeek(d) {
+      const sm = d.summary || {};
       const st = d.athlete_stats || {};
-      const mb = d.morning_base || {};
-      const tgt = d.target || {};
       const lbl = d.load_lbl || 'waTSS';
 
-      document.getElementById('hdr-title').textContent = athleteSlug ? `Coach — ${athleteSlug.toUpperCase()}` : 'Cycling Coach';
-      document.getElementById('hdr-sub').textContent = `Scheda ${d.date} • Profilo ${d.profile}${d.force_rest_tomorrow ? ' • Riposo domani' : ''}`;
+      document.getElementById('hdr-title').textContent = athleteSlug ? `Settimana — ${athleteSlug.toUpperCase()}` : 'Plancia Settimanale';
+      document.getElementById('hdr-sub').textContent = `${d.week_start} → ${d.week_end} • Livello ${d.level} • CP ${st.cp_w || '-'}W`;
       document.getElementById('updated-at').textContent = `Aggiornata: ${d.updated_at || '-'}`;
 
-      const semHtml = (d.semaphores || []).map(s =>
-        `<div class="sem-item" style="color:${esc(s.color)}">${esc(s.label)}</div>`
-      ).join('');
+      const pct = Math.min(100, Math.round(((sm.hours_total || 0) / Math.max(0.5, d.budget_hours || 1)) * 100));
+      const rem = sm.hours_remaining || 0;
+      const remCol = rem < -0.5 ? '#E04F5F' : (rem > 0.5 ? '#2ECC71' : '#3B8ED0');
+      const barCol = rem < -0.5 ? '#E04F5F' : '#3B8ED0';
 
-      const doseStr = tgt.target === 0
-        ? `0 ${lbl}`
-        : (tgt.min < tgt.max ? `${tgt.min} – ${tgt.max} ${lbl} (Target ${tgt.target})` : `~${tgt.target} ${lbl}`);
-
-      const stepsHtml = (d.structure || []).map(line => `<li>${esc(line.replace(/^[•*-]\s*/, ''))}</li>`).join('');
-
-      const gymHtml = d.gym_advice ? `
+      const summaryHtml = `
         <div class="card">
-          <div class="card-title">Opzione Palestra / Cross-Training</div>
-          <div class="gym-box" style="border-left-color:${esc(d.gym_advice.color)}">
-            <div style="font-weight:800;color:${esc(d.gym_advice.color)};margin-bottom:4px">${esc(d.gym_advice.badge)}</div>
-            <div>${esc(d.gym_advice.detail)}</div>
+          <div class="card-title">Budget Settimanale &amp; Proiezione Fine Settimana</div>
+          <div class="kpi-grid">
+            <div class="kpi-box"><div class="k">Ore / Budget</div><div class="v">${sm.hours_total} / ${d.budget_hours}h</div></div>
+            <div class="kpi-box"><div class="k">Carico</div><div class="v">${Math.round(sm.watss_total || 0)} ${esc(lbl)}</div></div>
+            <div class="kpi-box"><div class="k">CTL Fine</div><div class="v">${sm.ctl_start} → ${sm.ctl_end}</div></div>
+            <div class="kpi-box"><div class="k">TSB Lun</div><div class="v" style="color:${sm.tsb_end < -25 ? '#E04F5F' : '#2ECC71'}">${sm.tsb_end >= 0 ? '+' : ''}${sm.tsb_end}</div></div>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barCol}"></div></div>
+          <div class="meta-line">
+            <span>Fatte: <strong>${sm.hours_done}h</strong> • Piano: <strong>${sm.hours_planned}h</strong> • Saldo: <strong style="color:${remCol}">${rem >= 0 ? '+' : ''}${rem}h</strong></span>
+            <span>CTL asintotico: <strong>${sm.asymptotic_ctl_min}–${sm.asymptotic_ctl_max}</strong></span>
           </div>
         </div>
-      ` : '';
-
-      let scHtml = '';
-      if (d.scenarios && d.scenarios.length) {
-        const rows = d.scenarios.map(r => `
-          <tr class="${r.muted ? 'muted' : ''}">
-            <td>${esc(r.name)}</td>
-            <td>${r.ctl.toFixed(1)}</td>
-            <td>${r.atl.toFixed(1)}</td>
-            <td>${r.tsb_tomorrow >= 0 ? '+' : ''}${r.tsb_tomorrow.toFixed(1)}</td>
-            <td>${r.ramp >= 0 ? '+' : ''}${r.ramp.toFixed(1)}</td>
-            <td>${r.acwr.toFixed(2)}</td>
-            <td>${r.doms}</td>
-          </tr>
-        `).join('');
-        const dv = d.double_verdict
-          ? `<div style="margin-top:8px;font-size:12px;font-weight:700;color:${esc(d.double_verdict.color)}">Doppia seduta: ${esc(d.double_verdict.text)}</div>`
-          : '';
-        scHtml = `
-          <div class="card">
-            <div class="card-title">Proiezione Fine Giornata (TSB = Domani)</div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Scenario</th><th>CTL</th><th>ATL</th><th>TSB</th><th>Ramp</th><th>ACWR</th><th>DOMS</th></tr></thead>
-                <tbody>${rows}</tbody>
-              </table>
-            </div>
-            ${dv}
-          </div>
-        `;
-      }
-
-      const reasonsHtml = (d.reasons && d.reasons.length) ? `
-        <div class="card">
-          <div class="card-title">Analisi del Coach</div>
-          <ul class="steps">${d.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
-        </div>
-      ` : '';
-
-      return `
-        <div class="card">
-          <div class="card-title">Stato Pre-Uscita (${esc(d.pmc_mode)}) — CTL ${mb.ctl} | ATL ${mb.atl} | Consec ${mb.consec_days}g</div>
-          <div class="sem-grid">${semHtml}</div>
-        </div>
-
-        <div class="card" style="border-top:3px solid ${esc(tgt.color || '#3B8ED0')}">
-          <div class="card-title">Obiettivo Odierno</div>
-          <div class="target-title" style="color:${esc(tgt.color || '#EEF2F7')}">${esc(tgt.title)}</div>
-          <div class="target-dose">Carico: ${esc(doseStr)} • ${esc(tgt.kcal_span || '')}</div>
-          <div class="practical-box" style="border-left-color:${esc(tgt.color || '#3B8ED0')}">${esc(tgt.practical_str)}</div>
-          <div class="meta-row"><strong>Zona:</strong> ${esc(tgt.zone_str)}</div>
-          <div class="meta-row"><strong>Cadenza:</strong> ${esc(tgt.cadence_advice)}</div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">${(d.workout_options && d.workout_options.length > 1) ? 'Struttura Pratica — Scegli Opzione A oppure B' : 'Struttura Pratica in Sella'}</div>
-          ${renderWorkoutOptions(d.workout_options, d.structure)}
-        </div>
-
-        ${gymHtml}
-        ${scHtml}
-        ${reasonsHtml}
-        ${renderZonesSection(d.zones_power, d.zones_torque, st)}
       `;
-    }
-
-    function renderThreeDayHtml(d) {
-      const st = d.athlete_stats || {};
-      const sm = d.summary || {};
-      document.getElementById('hdr-title').textContent = athleteSlug ? `Piano 3gg — ${athleteSlug.toUpperCase()}` : 'Piano 3 Giorni';
-      document.getElementById('hdr-sub').textContent = `${d.date} • CP ${st.cp_w}W (${st.w_kg} W/kg)`;
-      document.getElementById('updated-at').textContent = `Aggiornato: ${d.updated_at || '-'}`;
 
       const daysHtml = (d.days || []).map(day => {
-        const steps = (day.structure || []).map(s => `<li>${esc(s.replace(/^[•*-]\s*/, ''))}</li>`).join('');
-        const c = day.closing || {};
+        const bCls = day.status === 'DONE' ? 'b-done' : (day.status === 'MANUAL' ? 'b-manual' : 'b-auto');
+        const bTxt = day.status === 'DONE' ? '✓ FATTO' : (day.status === 'MANUAL' ? 'MANUALE' : 'AUTO');
+        const todayTag = day.is_today ? '<span class="badge b-today">OGGI</span>' : '';
+
+        const sems = ((day.cap_info && day.cap_info.semaphores) || []).map(s =>
+          `<span class="sem-chip" style="color:${esc(s.color)}">${esc(s.key)} ${esc(s.val)}</span>`
+        ).join('');
+
+        let capsHtml = '';
+        if (day.status !== 'DONE' && day.cap_info && day.cap_info.caps) {
+          const c = day.cap_info.caps;
+          const z2s = c.Z2 > 0 ? fmtH(c.Z2) : '0';
+          const sss = c.SS > 0 ? fmtH(c.SS) : 'stop';
+          const his = c.HIIT > 0 ? fmtH(c.HIIT) : 'stop';
+          capsHtml = `<div class="caps-row">Capienza (${day.cap_info.floor_watss}–${day.cap_info.max_safe_watss} ${esc(lbl)}): <strong>Z2</strong> ${z2s} • <strong>SS</strong> ${sss} • <strong>HIIT</strong> ${his} • <strong>Pal.</strong> ${esc(c.PALESTRA)}</div>`;
+        }
+
+        const warnHtml = day.warning ? `<div class="day-warn">${esc(day.warning)}</div>` : '';
+        const cl = day.closing || {};
+
         return `
-          <div class="card day-card" style="border-top-color:${esc(day.quality_color || '#3B8ED0')}">
-            <div class="card-title">${esc(day.day_label)} — ${esc(day.date)} (${esc(day.profile)})</div>
-            <div class="target-title" style="color:${esc(day.quality_color || '#EEF2F7')};font-size:15px">${esc(day.quality_title)}</div>
-            <div class="target-dose">${day.chosen_load} ${esc(day.load_lbl)} • ${esc(day.kcal_span)}</div>
-            <div class="practical-box" style="border-left-color:${esc(day.quality_color || '#3B8ED0')}">${esc(day.practical_str)}</div>
-            <ul class="steps">${steps}</ul>
-            <div class="meta-row" style="margin-top:8px">
-              <strong>Chiusura:</strong> CTL ${c.ctl} | ATL ${c.atl} | TSB Dom. ${c.tsb_tomorrow >= 0 ? '+' : ''}${c.tsb_tomorrow} | ACWR ${c.acwr}
+          <div class="card day-card ${day.is_today ? 'is-today' : ''} ${day.status === 'DONE' ? 'is-done' : ''}" style="border-left-color:${esc(day.color)}">
+            <div class="day-hdr">
+              <div class="day-name">${esc(day.day_label)} ${todayTag}</div>
+              <span class="badge ${bCls}">${bTxt}</span>
             </div>
+            <div class="day-main">
+              <div class="day-type" style="color:${esc(day.color)}">${esc(day.type_label)} ${day.hours > 0 ? '• ' + fmtH(day.hours) : ''}</div>
+              <div class="day-nums">${Math.round(day.watss || 0)} ${esc(lbl)}${day.kj > 0 ? ' • ' + day.kj + ' kJ' : ''}</div>
+            </div>
+            <div class="sem-row">${sems}</div>
+            ${capsHtml}
+            ${warnHtml}
+            <div class="day-note">${esc(day.note || '')}</div>
+            <div class="day-foot">Chiusura: CTL ${cl.ctl} | ATL ${cl.atl} | TSB dom. ${cl.tsb_tomorrow >= 0 ? '+' : ''}${cl.tsb_tomorrow} | ACWR ${cl.acwr} | DOMS ${cl.doms}</div>
           </div>
         `;
       }).join('');
 
-      return `
+      const zPow = (d.zones_power || []).map(z =>
+        `<div class="zone-chip"><span style="color:${esc(z.color)};font-weight:800">${esc(z.code)}</span><span>${esc(z.range)}</span></div>`
+      ).join('');
+      const zTrq = (d.zones_torque || []).map(z =>
+        `<div class="zone-chip"><span style="color:${esc(z.color)};font-weight:800">${esc(z.code)}</span><span>${esc(z.range)}</span></div>`
+      ).join('');
+
+      const zonesHtml = (zPow || zTrq) ? `
         <div class="card">
-          <div class="card-title">Riepilogo Blocco 3 Giorni</div>
-          <div class="kpi-strip">
-            <div class="kpi-mini"><div class="k">Carico</div><div class="v">${sm.total_load} ${esc(sm.load_lbl)}</div></div>
-            <div class="kpi-mini"><div class="k">Ore / kJ</div><div class="v">${sm.total_hours}h / ${sm.total_kj}</div></div>
-            <div class="kpi-mini"><div class="k">TSB Finale</div><div class="v">${sm.final_tsb >= 0 ? '+' : ''}${sm.final_tsb}</div></div>
-          </div>
-          <div class="meta-row" style="text-align:center">Stato finale: CTL ${sm.final_ctl} | ATL ${sm.final_atl} | ACWR ${sm.final_acwr}</div>
+          <details>
+            <summary>▸ Zone Potenza (CP ${st.cp_w}W) &amp; Coppia (τCP ${st.tau_cp_nm} Nm)</summary>
+            <div class="zones-grid">${zPow}</div>
+            <div class="zones-grid">${zTrq}</div>
+          </details>
         </div>
-        ${daysHtml}
-        ${renderZonesSection(d.zones_power, d.zones_torque, st)}
-      `;
+      ` : '';
+
+      document.getElementById('app').innerHTML = summaryHtml + daysHtml + zonesHtml;
     }
 
-    function renderActiveTab() {
-      const slot = state[activeTab];
+    async function loadWeek(manual = false) {
+      const btn = document.getElementById('btn-refresh');
       const pill = document.getElementById('status-pill');
-      pill.textContent = slot.status;
-      pill.style.color = slot.color;
+      btn.disabled = true;
+      pill.textContent = manual ? 'Aggiornamento...' : 'Verifica online...';
+      pill.style.color = '#F39C12';
 
-      const app = document.getElementById('app');
-      if (!slot.data) {
-        document.getElementById('hdr-title').textContent = athleteSlug ? `Coach — ${athleteSlug.toUpperCase()}` : 'Cycling Coach';
-        document.getElementById('hdr-sub').textContent = activeTab === '3gg' ? 'Piano 3 Giorni' : 'Scheda Giornaliera';
-        document.getElementById('updated-at').textContent = '-';
-        const hint = activeTab === '3gg'
-          ? `Non hai ancora pubblicato un Piano 3 Giorni (${esc(FILES['3gg'])}). Apri '📅 Piano 3gg' sul PC, clicca 'Esporta' e poi '☁ Pubblica su PWA'.`
-          : `Nessuna Scheda Giornaliera pubblicata (${esc(FILES.daily)}). Apri '📋 Scheda' sul PC e clicca '☁ Pubblica su PWA'.`;
-        app.innerHTML = `<div class="empty-box"><strong>Nessun contenuto ancora pubblicato</strong>${hint}</div>`;
-        return;
-      }
-
-      let html = (slot.data.type === 'three_day') ? renderThreeDayHtml(slot.data) : renderDailyHtml(slot.data);
-      if (slot.data.raw_txt) {
-        window.__RAW_TXT__ = slot.data.raw_txt;
-        html += `
-          <div class="footer-actions">
-            <button class="btn-sec" onclick="copyRaw()">📋 Copia Testo Completo (.txt)</button>
-          </div>
-        `;
-      }
-      app.innerHTML = html;
-    }
-
-    function copyRaw() {
-      if (!window.__RAW_TXT__) return;
-      navigator.clipboard.writeText(window.__RAW_TXT__).then(() => {
-        const pill = document.getElementById('status-pill');
-        pill.textContent = 'Copiato negli appunti!';
-        pill.style.color = '#2ECC71';
-      }).catch(() => {});
-    }
-
-    async function fetchSlot(key) {
       try {
-        const resp = await fetch(`${FILES[key]}?t=${Date.now()}`, { cache: 'no-store' });
+        const resp = await fetch(`${DATA_FILE}?t=${Date.now()}`, { cache: 'no-store' });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
-        try { localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(data)); } catch (_) {}
-        state[key] = { data, status: 'Online • Aggiornata', color: '#2ECC71' };
-      } catch (err) {
-        const cached = localStorage.getItem(STORAGE_KEYS[key]);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+        pill.textContent = 'Online • Aggiornata';
+        pill.style.color = '#2ECC71';
+        renderWeek(data);
+      } catch (e) {
+        const cached = localStorage.getItem(STORAGE_KEY);
         if (cached) {
-          state[key] = { data: JSON.parse(cached), status: 'Offline • Da Cache', color: '#F39C12' };
+          pill.textContent = 'Offline • Da Cache';
+          pill.style.color = '#F39C12';
+          renderWeek(JSON.parse(cached));
         } else {
-          state[key] = { data: null, status: 'Non ancora pubblicato', color: '#9AA5B6' };
+          pill.textContent = 'Non ancora pubblicata';
+          pill.style.color = '#9AA5B6';
+          document.getElementById('app').innerHTML = `<div class="empty-box"><strong>Nessuna settimana pubblicata (${esc(DATA_FILE)})</strong>Apri la Plancia Settimanale sul PC e clicca '☁ Pubblica su PWA'.</div>`;
         }
       }
-    }
-
-    async function refreshAll(manual = false) {
-      const btn = document.getElementById('btn-refresh');
-      btn.disabled = true;
-      state[activeTab].status = manual ? 'Aggiornamento...' : 'Verifica online...';
-      state[activeTab].color = '#F39C12';
-      updateTabButtons();
-      renderActiveTab();
-
-      await Promise.all([fetchSlot('daily'), fetchSlot('3gg')]);
-      renderActiveTab();
       btn.disabled = false;
     }
 
-    updateTabButtons();
-    refreshAll(false);
+    loadWeek(false);
   </script>
 </body>
 </html>
