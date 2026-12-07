@@ -13,26 +13,16 @@
   <title>Cycling Coach — Plancia Settimanale</title>
   <style>
     :root {
-      --bg: #12151B;
-      --card: #1C212B;
-      --card2: #242A36;
-      --border: #2E3646;
-      --text: #EEF2F7;
-      --muted: #9AA5B6;
-      --blue: #3B8ED0;
-      --green: #2ECC71;
-      --orange: #F39C12;
-      --red: #E04F5F;
-      --purple: #9B59B6;
+      --bg: #12151B; --card: #1C212B; --card2: #242A36; --border: #2E3646;
+      --text: #EEF2F7; --muted: #9AA5B6; --blue: #3B8ED0; --green: #2ECC71;
+      --orange: #F39C12; --red: #E04F5F; --purple: #9B59B6;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: env(safe-area-inset-top, 10px) 12px env(safe-area-inset-bottom, 24px) 12px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.4;
+      background: var(--bg); color: var(--text); line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 720px; margin: 0 auto; }
@@ -52,18 +42,12 @@
       display: flex; justify-content: space-between; align-items: center;
       font-size: 11px; color: var(--muted); margin-bottom: 10px;
     }
-    .pill {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; background: var(--card2);
-    }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--card2); }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
     }
-    .card-title {
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px;
-      text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
-    }
+    .card-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
     .kpi-box { background: #141820; border: 1px solid var(--border); border-radius: 10px; padding: 7px 6px; text-align: center; }
     .kpi-box .k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
@@ -73,49 +57,41 @@
     .meta-line { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .meta-line strong { color: var(--text); }
 
-    .day-card { border-left: 4px solid var(--blue); position: relative; }
-    .day-card.is-today { border-color: var(--blue); box-shadow: 0 0 0 1px rgba(59,142,208,0.45); }
+    .day-card { border-left: 4px solid var(--blue); }
+    .day-card.is-today { box-shadow: 0 0 0 1px rgba(59,142,208,0.45); }
     .day-card.is-done { opacity: 0.88; }
     .day-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
     .day-name { font-size: 14px; font-weight: 800; }
-    .badge {
-      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-      text-transform: uppercase; letter-spacing: 0.4px;
-    }
+    .badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px; }
     .b-done { background: #1E3A2F; color: #2ECC71; }
-    .b-auto { background: #1E2D3D; color: #5DADE2; }
-    .b-manual { background: #33223D; color: #C39BD3; }
+    .b-plan { background: #1E2D3D; color: #5DADE2; }
+    .b-rest { background: #262C3A; color: #9AA5B6; }
     .b-today { background: var(--blue); color: #fff; margin-left: 4px; }
 
     .day-main { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
     .day-type { font-size: 15px; font-weight: 800; }
     .day-nums { font-size: 13px; font-weight: 700; color: var(--text); }
 
-    .sem-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-    .sem-chip {
-      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
-      background: #141820; border: 1px solid var(--border);
+    .sem-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+    .sem-chip { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #141820; border: 1px solid var(--border); }
+
+    .blocks-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
+    .blk-item {
+      background: #141820; border: 1px solid var(--border); border-left: 3px solid var(--blue);
+      border-radius: 8px; padding: 6px 9px; font-size: 12px;
     }
-    .caps-row {
-      font-size: 11px; color: var(--muted); background: #141820;
-      border-radius: 7px; padding: 5px 8px; margin-bottom: 6px;
-    }
-    .caps-row strong { color: var(--text); }
+    .blk-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 800; }
+    .blk-rec { color: #C5D0E0; font-size: 11.5px; margin-top: 2px; }
+
     .day-note { font-size: 11.5px; color: #C5D0E0; margin-bottom: 4px; }
-    .day-warn { font-size: 11.5px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+    .day-warn { font-size: 11.5px; font-weight: 700; color: var(--red); background: rgba(224,79,95,0.1); border-radius: 6px; padding: 4px 8px; margin-bottom: 5px; }
     .day-foot { font-size: 11px; color: var(--muted); border-top: 1px solid #262C3A; padding-top: 5px; margin-top: 4px; }
 
     details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--blue); list-style: none; }
     details summary::-webkit-details-marker { display: none; }
     .zones-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
-    .zone-chip {
-      background: #141820; border: 1px solid var(--border); border-radius: 8px;
-      padding: 6px 8px; font-size: 11.5px; display: flex; justify-content: space-between;
-    }
-    .empty-box {
-      background: var(--card); border: 1px dashed var(--border); color: var(--muted);
-      border-radius: 14px; padding: 20px; text-align: center; font-size: 13px;
-    }
+    .zone-chip { background: #141820; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 11.5px; display: flex; justify-content: space-between; }
+    .empty-box { background: var(--card); border: 1px dashed var(--border); color: var(--muted); border-radius: 14px; padding: 20px; text-align: center; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -156,11 +132,10 @@
       return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    function fmtH(h) {
-      if (!h || h <= 0) return '0h';
-      const mins = Math.round(h * 60);
-      const hh = Math.floor(mins / 60);
-      const mm = mins % 60;
+    function fmtMin(m) {
+      if (!m || m <= 0) return '0m';
+      const hh = Math.floor(m / 60);
+      const mm = Math.round(m % 60);
       return hh > 0 ? (mm > 0 ? `${hh}h${String(mm).padStart(2,'0')}` : `${hh}h`) : `${mm}m`;
     }
 
@@ -170,7 +145,7 @@
       const lbl = d.load_lbl || 'waTSS';
 
       document.getElementById('hdr-title').textContent = athleteSlug ? `Settimana — ${athleteSlug.toUpperCase()}` : 'Plancia Settimanale';
-      document.getElementById('hdr-sub').textContent = `${d.week_start} → ${d.week_end} • Livello ${d.level} • CP ${st.cp_w || '-'}W`;
+      document.getElementById('hdr-sub').textContent = `${d.week_start} → ${d.week_end} • Guardia ${d.level} • CP ${st.cp_w || '-'}W`;
       document.getElementById('updated-at').textContent = `Aggiornata: ${d.updated_at || '-'}`;
 
       const pct = Math.min(100, Math.round(((sm.hours_total || 0) / Math.max(0.5, d.budget_hours || 1)) * 100));
@@ -196,25 +171,32 @@
       `;
 
       const daysHtml = (d.days || []).map(day => {
-        const bCls = day.status === 'DONE' ? 'b-done' : (day.status === 'MANUAL' ? 'b-manual' : 'b-auto');
-        const bTxt = day.status === 'DONE' ? '✓ FATTO' : (day.status === 'MANUAL' ? 'MANUALE' : 'AUTO');
+        const bCls = day.status === 'DONE' ? 'b-done' : (day.status === 'REST' ? 'b-rest' : 'b-plan');
+        const bTxt = day.status === 'DONE' ? '✓ FATTO' : (day.status === 'REST' ? 'RIPOSO' : 'PIANO');
         const todayTag = day.is_today ? '<span class="badge b-today">OGGI</span>' : '';
 
         const sems = ((day.cap_info && day.cap_info.semaphores) || []).map(s =>
           `<span class="sem-chip" style="color:${esc(s.color)}">${esc(s.key)} ${esc(s.val)}</span>`
         ).join('');
 
-        let capsHtml = '';
-        if (day.status !== 'DONE' && day.cap_info && day.cap_info.caps) {
-          const c = day.cap_info.caps;
-          const z2s = c.Z2 > 0 ? fmtH(c.Z2) : '0';
-          const sss = c.SS > 0 ? fmtH(c.SS) : 'stop';
-          const his = c.HIIT > 0 ? fmtH(c.HIIT) : 'stop';
-          capsHtml = `<div class="caps-row">Capienza (${day.cap_info.floor_watss}–${day.cap_info.max_safe_watss} ${esc(lbl)}): <strong>Z2</strong> ${z2s} • <strong>SS</strong> ${sss} • <strong>HIIT</strong> ${his} • <strong>Pal.</strong> ${esc(c.PALESTRA)}</div>`;
+        let blocksHtml = '';
+        if (day.blocks && day.blocks.length) {
+          blocksHtml = `<div class="blocks-list">` + day.blocks.map((b, idx) => `
+            <div class="blk-item" style="border-left-color:${esc(b.color)}">
+              <div class="blk-top">
+                <span style="color:${esc(b.color)}">${idx + 1}. ${esc(b.label)}</span>
+                <span>${Math.round(b.watss || 0)} ${esc(lbl)}${b.kj > 0 ? ' • ' + b.kj + ' kJ' : ''}</span>
+              </div>
+              <div class="blk-rec">${esc(b.recipe || '')}</div>
+            </div>
+          `).join('') + `</div>`;
+        } else {
+          blocksHtml = `<div class="day-note">${esc(day.note || '')}</div>`;
         }
 
         const warnHtml = day.warning ? `<div class="day-warn">${esc(day.warning)}</div>` : '';
         const cl = day.closing || {};
+        const durTag = day.total_min > 0 ? fmtMin(day.total_min) : (day.hours > 0 ? `${day.hours}h` : '');
 
         return `
           <div class="card day-card ${day.is_today ? 'is-today' : ''} ${day.status === 'DONE' ? 'is-done' : ''}" style="border-left-color:${esc(day.color)}">
@@ -223,14 +205,13 @@
               <span class="badge ${bCls}">${bTxt}</span>
             </div>
             <div class="day-main">
-              <div class="day-type" style="color:${esc(day.color)}">${esc(day.type_label)} ${day.hours > 0 ? '• ' + fmtH(day.hours) : ''}</div>
+              <div class="day-type" style="color:${esc(day.color)}">${esc(day.type_label)}${durTag ? ' • ' + durTag : ''}</div>
               <div class="day-nums">${Math.round(day.watss || 0)} ${esc(lbl)}${day.kj > 0 ? ' • ' + day.kj + ' kJ' : ''}</div>
             </div>
             <div class="sem-row">${sems}</div>
-            ${capsHtml}
+            ${blocksHtml}
             ${warnHtml}
-            <div class="day-note">${esc(day.note || '')}</div>
-            <div class="day-foot">Chiusura: CTL ${cl.ctl} | ATL ${cl.atl} | TSB dom. ${cl.tsb_tomorrow >= 0 ? '+' : ''}${cl.tsb_tomorrow} | ACWR ${cl.acwr} | DOMS ${cl.doms}</div>
+            <div class="day-foot">Sera: CTL ${cl.ctl} | ATL ${cl.atl} | TSB dom. ${cl.tsb_tomorrow >= 0 ? '+' : ''}${cl.tsb_tomorrow} | ACWR ${cl.acwr} | DOMS ${cl.doms}</div>
           </div>
         `;
       }).join('');
