@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cycling-coach-pwa-v5';
+const CACHE_NAME = 'cycling-coach-pwa-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',

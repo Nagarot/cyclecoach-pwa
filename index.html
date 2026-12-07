@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#12151B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Plancia Sett." />
+  <meta name="apple-mobile-web-app-title" content="Plancia V14" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Cycling Coach — Plancia Settimanale</title>
+  <title>Cycling Coach V14 — Plancia Settimanale</title>
   <style>
     :root {
       --bg: #12151B; --card: #1C212B; --card2: #242A36; --border: #2E3646;
@@ -31,8 +31,9 @@
       gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .ver-tag { font-size: 10px; font-weight: 800; background: #1E2D3D; color: #5DADE2; padding: 2px 6px; border-radius: 6px; }
     .sub-meta { font-size: 11px; color: var(--muted); }
     .btn-refresh {
       background: var(--card2); color: var(--text); border: 1px solid var(--border);
@@ -72,19 +73,20 @@
     .day-type { font-size: 15px; font-weight: 800; }
     .day-nums { font-size: 13px; font-weight: 700; color: var(--text); }
 
-    .sem-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+    .sem-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
     .sem-chip { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #141820; border: 1px solid var(--border); }
 
-    .blocks-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
+    .blocks-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 7px; }
     .blk-item {
-      background: #141820; border: 1px solid var(--border); border-left: 3px solid var(--blue);
-      border-radius: 8px; padding: 6px 9px; font-size: 12px;
+      background: #141820; border: 1px solid var(--border); border-left: 3.5px solid var(--blue);
+      border-radius: 9px; padding: 8px 10px; font-size: 12.5px;
     }
     .blk-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 800; }
-    .blk-rec { color: #C5D0E0; font-size: 11.5px; margin-top: 2px; }
+    .blk-meta { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .blk-rec { color: #E2E8F0; font-size: 12px; margin-top: 3px; font-weight: 600; }
 
     .day-note { font-size: 11.5px; color: #C5D0E0; margin-bottom: 4px; }
-    .day-warn { font-size: 11.5px; font-weight: 700; color: var(--red); background: rgba(224,79,95,0.1); border-radius: 6px; padding: 4px 8px; margin-bottom: 5px; }
+    .day-warn { font-size: 11.5px; font-weight: 700; color: var(--red); background: rgba(224,79,95,0.12); border: 1px solid rgba(224,79,95,0.35); border-radius: 7px; padding: 5px 8px; margin-bottom: 5px; }
     .day-foot { font-size: 11px; color: var(--muted); border-top: 1px solid #262C3A; padding-top: 5px; margin-top: 4px; }
 
     details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--blue); list-style: none; }
@@ -100,7 +102,7 @@
       <div class="brand">
         <img src="./icon.svg" alt="Icon" />
         <div>
-          <h1 id="hdr-title">Plancia Settimanale</h1>
+          <h1><span id="hdr-title">Plancia Settimanale</span> <span class="ver-tag">V14</span></h1>
           <div class="sub-meta" id="hdr-sub">Caricamento...</div>
         </div>
       </div>
@@ -120,11 +122,13 @@
     const athleteSlug = (params.get('atleta') || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
     const suffix = athleteSlug ? `_${athleteSlug}` : '';
     const DATA_FILE = `./settimana${suffix}.json`;
-    const STORAGE_KEY = `cycling_coach_week_${athleteSlug || 'default'}`;
+    const STORAGE_KEY = `cycling_coach_week_v14_${athleteSlug || 'default'}`;
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
 
@@ -180,16 +184,20 @@
         ).join('');
 
         let blocksHtml = '';
-        if (day.blocks && day.blocks.length) {
-          blocksHtml = `<div class="blocks-list">` + day.blocks.map((b, idx) => `
-            <div class="blk-item" style="border-left-color:${esc(b.color)}">
-              <div class="blk-top">
-                <span style="color:${esc(b.color)}">${idx + 1}. ${esc(b.label)}</span>
-                <span>${Math.round(b.watss || 0)} ${esc(lbl)}${b.kj > 0 ? ' • ' + b.kj + ' kJ' : ''}</span>
+        if (day.blocks && day.blocks.length > 0) {
+          blocksHtml = `<div class="blocks-list">` + day.blocks.map((b, idx) => {
+            const bDur = b.minutes ? ` • ${fmtMin(b.minutes)}` : '';
+            const bStats = `${Math.round(b.watss || 0)} ${esc(lbl)}${b.kj > 0 ? ' • ' + b.kj + ' kJ' : ''}`;
+            return `
+              <div class="blk-item" style="border-left-color:${esc(b.color || '#3B8ED0')}">
+                <div class="blk-top">
+                  <span style="color:${esc(b.color || '#EEF2F7')}">${idx + 1}. ${esc(b.label)}${bDur}</span>
+                  <span class="blk-meta">${bStats}</span>
+                </div>
+                <div class="blk-rec">${esc(b.recipe || '')}</div>
               </div>
-              <div class="blk-rec">${esc(b.recipe || '')}</div>
-            </div>
-          `).join('') + `</div>`;
+            `;
+          }).join('') + `</div>`;
         } else {
           blocksHtml = `<div class="day-note">${esc(day.note || '')}</div>`;
         }
@@ -199,13 +207,13 @@
         const durTag = day.total_min > 0 ? fmtMin(day.total_min) : (day.hours > 0 ? `${day.hours}h` : '');
 
         return `
-          <div class="card day-card ${day.is_today ? 'is-today' : ''} ${day.status === 'DONE' ? 'is-done' : ''}" style="border-left-color:${esc(day.color)}">
+          <div class="card day-card ${day.is_today ? 'is-today' : ''} ${day.status === 'DONE' ? 'is-done' : ''}" style="border-left-color:${esc(day.color || '#3B8ED0')}">
             <div class="day-hdr">
               <div class="day-name">${esc(day.day_label)} ${todayTag}</div>
               <span class="badge ${bCls}">${bTxt}</span>
             </div>
             <div class="day-main">
-              <div class="day-type" style="color:${esc(day.color)}">${esc(day.type_label)}${durTag ? ' • ' + durTag : ''}</div>
+              <div class="day-type" style="color:${esc(day.color || '#EEF2F7')}">${esc(day.type_label)}${durTag ? ' • ' + durTag : ''}</div>
               <div class="day-nums">${Math.round(day.watss || 0)} ${esc(lbl)}${day.kj > 0 ? ' • ' + day.kj + ' kJ' : ''}</div>
             </div>
             <div class="sem-row">${sems}</div>
@@ -260,7 +268,7 @@
         } else {
           pill.textContent = 'Non ancora pubblicata';
           pill.style.color = '#9AA5B6';
-          document.getElementById('app').innerHTML = `<div class="empty-box"><strong>Nessuna settimana pubblicata (${esc(DATA_FILE)})</strong>Apri la Plancia Settimanale sul PC e clicca '☁ Pubblica su PWA'.</div>`;
+          document.getElementById('app').innerHTML = `<div class="empty-box"><strong>Nessuna settimana pubblicata (${esc(DATA_FILE)})</strong>Apri la Dashboard V14 sul PC e clicca '☁ Pubblica PWA'.</div>`;
         }
       }
       btn.disabled = false;
