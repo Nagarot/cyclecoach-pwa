@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "type": "weekly",
-  "updated_at": "2026-12-19 09:41",
+  "updated_at": "2026-12-20 13:15",
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
-  "today": "2026-12-19",
+  "today": "2026-12-20",
   "pmc_mode": "Globale",
   "load_lbl": "waTSS",
   "level": "Spinto",
@@ -18,21 +18,21 @@
     "rpm_rif": 85
   },
   "summary": {
-    "hours_done": 2.1,
-    "hours_planned": 3.58,
-    "hours_total": 5.68,
-    "hours_remaining": 2.32,
-    "watss_total": 370.1,
-    "kj_total": 5628,
+    "hours_done": 5.73,
+    "hours_planned": 1.0,
+    "hours_total": 6.73,
+    "hours_remaining": 1.27,
+    "watss_total": 415.2,
+    "kj_total": 6017,
     "asymptotic_ctl_min": 57,
     "asymptotic_ctl_max": 71,
     "ctl_start": 50.6,
-    "ctl_end": 51.2,
-    "atl_end": 59.9,
-    "tsb_end": -8.7,
-    "acwr_max": 1.18,
+    "ctl_end": 52.2,
+    "atl_end": 65.4,
+    "tsb_end": -13.1,
+    "acwr_max": 1.28,
     "monotony_max": 1.13,
-    "monotony_end": 0.96,
+    "monotony_end": 0.86,
     "monotony_limit": 2.0
   },
   "days": [
@@ -550,12 +550,12 @@
       "date": "2026-12-19",
       "day_name": "Sab",
       "day_label": "Sab 19/12",
-      "status": "PLAN",
-      "is_today": true,
-      "is_past": false,
-      "bike_done": false,
-      "bike_done_summary": null,
-      "gym_done": false,
+      "status": "DONE",
+      "is_today": false,
+      "is_past": true,
+      "bike_done": true,
+      "bike_done_summary": "Bici 3h38m (208 waTSS, xP 274W)",
+      "gym_done": true,
       "gym": {
         "status": "NONE",
         "minutes": 0,
@@ -565,52 +565,15 @@
         "label": "Nessuna",
         "recipe": ""
       },
-      "type_label": "Tempo Z3 + Fondo Z2 + Sweet Spot",
-      "color": "#F39C12",
-      "hours": 2.58,
-      "total_min": 155,
-      "watss": 162.5,
-      "kj": 2528,
-      "w_cyc": 0.74,
-      "blocks": [
-        {
-          "id": "TEMPO",
-          "label": "Tempo Z3",
-          "qty": 60,
-          "unit": "min",
-          "minutes": 60,
-          "color": "#1ABC9C",
-          "watss": 63.7,
-          "kj": 990,
-          "w_cyc": 0.22,
-          "recipe": "1h00m @ 278-311W (82-90 rpm)"
-        },
-        {
-          "id": "Z2",
-          "label": "Fondo Z2",
-          "qty": 60,
-          "unit": "min",
-          "minutes": 60,
-          "color": "#3B8ED0",
-          "watss": 47.8,
-          "kj": 900,
-          "w_cyc": 0.08,
-          "recipe": "1h00m @ 240-274W (85-92 rpm)"
-        },
-        {
-          "id": "SS",
-          "label": "Sweet Spot",
-          "qty": 2,
-          "unit": "x15'",
-          "minutes": 35,
-          "color": "#F39C12",
-          "watss": 50.9,
-          "kj": 638,
-          "w_cyc": 0.44,
-          "recipe": "2x 15' SS / 5' rec @ 330-356W (82-88 rpm)"
-        }
-      ],
-      "note": "3 blocchi bici • eW' +0.74",
+      "type_label": "Bici Svolta",
+      "color": "#2ECC71",
+      "hours": 3.64,
+      "total_min": 218,
+      "watss": 207.6,
+      "kj": 2917,
+      "w_cyc": 0.67,
+      "blocks": [],
+      "note": "Bici 3h38m (208 waTSS, xP 274W)",
       "warning": null,
       "morning": {
         "ctl": 48.3,
@@ -621,13 +584,13 @@
         "ndec": 5.24
       },
       "closing": {
-        "ctl": 51.0,
-        "atl": 60.0,
-        "tsb_tomorrow": -9.0,
-        "acwr": 1.18,
-        "ramp": -0.9,
-        "monotony": 0.76,
-        "doms": 10
+        "ctl": 52.1,
+        "atl": 66.4,
+        "tsb_tomorrow": -14.3,
+        "acwr": 1.28,
+        "ramp": 0.2,
+        "monotony": 0.71,
+        "doms": 13
       },
       "cap_info": {
         "level": "Spinto",
@@ -689,7 +652,7 @@
       "day_name": "Dom",
       "day_label": "Dom 20/12",
       "status": "PLAN",
-      "is_today": false,
+      "is_today": true,
       "is_past": false,
       "bike_done": false,
       "bike_done_summary": null,
@@ -739,27 +702,27 @@
       "note": "2 blocchi bici • eW' +0.35",
       "warning": null,
       "morning": {
-        "ctl": 51.0,
-        "atl": 60.0,
-        "tsb": -9.0,
-        "doms": 7,
-        "ew_5d": 1.07,
-        "ndec": 5.24
+        "ctl": 52.1,
+        "atl": 66.4,
+        "tsb": -14.3,
+        "doms": 9,
+        "ew_5d": 1.0,
+        "ndec": 0.24
       },
       "closing": {
-        "ctl": 51.2,
-        "atl": 59.9,
-        "tsb_tomorrow": -8.7,
-        "acwr": 1.17,
-        "ramp": 0.6,
-        "monotony": 0.96,
-        "doms": 14
+        "ctl": 52.2,
+        "atl": 65.4,
+        "tsb_tomorrow": -13.1,
+        "acwr": 1.25,
+        "ramp": 1.6,
+        "monotony": 0.86,
+        "doms": 17
       },
       "cap_info": {
         "level": "Spinto",
         "profile_used": "Aggressivo",
-        "floor_watss": 33,
-        "max_safe_watss": 216,
+        "floor_watss": 34,
+        "max_safe_watss": 180,
         "limiters": [
           "ACWR"
         ],
@@ -768,45 +731,45 @@
           {
             "key": "TSB",
             "title": "Freschezza (TSB)",
-            "val": "-9",
+            "val": "-14",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "DOMS",
             "title": "Fatica Musc. (DOMS)",
-            "val": "7",
+            "val": "9",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "eW'",
             "title": "Cicli Anaerob. (eW')",
-            "val": "1.1/1.6",
+            "val": "1.0/1.6",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "nDec",
             "title": "Deriva Eff. (nDec%)",
-            "val": "+5.2%",
+            "val": "+0.2%",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "ACWR",
             "title": "Rapporto Carico",
-            "val": "1.18",
-            "state": "GREEN",
-            "color": "#2ECC71"
+            "val": "1.28",
+            "state": "YELLOW",
+            "color": "#F39C12"
           }
         ],
         "caps": {
-          "Z2": 4.5,
-          "TEMPO": 3.75,
+          "Z2": 3.75,
+          "TEMPO": 3.0,
           "SS": 2.5,
           "HIIT": 1.75,
-          "HYBRID": 3.75,
+          "HYBRID": 3.25,
           "PALESTRA": "Forza"
         }
       }
