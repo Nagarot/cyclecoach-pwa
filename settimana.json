@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "type": "weekly",
-  "updated_at": "2026-12-21 21:42",
+  "updated_at": "2026-12-23 21:43",
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
-  "today": "2026-12-21",
+  "today": "2026-12-23",
   "pmc_mode": "Globale",
   "load_lbl": "waTSS",
   "level": "Spinto",
@@ -18,21 +18,21 @@
     "rpm_rif": 85
   },
   "summary": {
-    "hours_done": 0.0,
-    "hours_planned": 9.53,
-    "hours_total": 9.53,
-    "hours_remaining": -0.53,
-    "watss_total": 545.5,
-    "kj_total": 8951,
+    "hours_done": 3.51,
+    "hours_planned": 6.7,
+    "hours_total": 10.21,
+    "hours_remaining": -1.21,
+    "watss_total": 635.4,
+    "kj_total": 7776,
     "asymptotic_ctl_min": 64,
     "asymptotic_ctl_max": 80,
     "ctl_start": 52.2,
-    "ctl_end": 56.4,
-    "atl_end": 78.2,
-    "tsb_end": -21.8,
-    "acwr_max": 1.39,
-    "monotony_max": 1.26,
-    "monotony_end": 1.26,
+    "ctl_end": 57.6,
+    "atl_end": 85.6,
+    "tsb_end": -28.0,
+    "acwr_max": 1.49,
+    "monotony_max": 1.41,
+    "monotony_end": 1.41,
     "monotony_limit": 2.0
   },
   "days": [
@@ -41,12 +41,12 @@
       "date": "2026-12-21",
       "day_name": "Lun",
       "day_label": "Lun 21/12",
-      "status": "REST",
-      "is_today": true,
-      "is_past": false,
-      "bike_done": false,
+      "status": "DONE",
+      "is_today": false,
+      "is_past": true,
+      "bike_done": true,
       "bike_done_summary": null,
-      "gym_done": false,
+      "gym_done": true,
       "gym": {
         "status": "NONE",
         "minutes": 0,
@@ -60,11 +60,11 @@
       "color": "#7F8C8D",
       "hours": 0.0,
       "total_min": 0,
-      "watss": 0.0,
+      "watss": 0,
       "kj": 0,
-      "w_cyc": 0.0,
+      "w_cyc": 0,
       "blocks": [],
-      "note": "Riposo completo (0 waTSS)",
+      "note": "Riposo registrato",
       "warning": null,
       "morning": {
         "ctl": 52.2,
@@ -145,12 +145,12 @@
       "date": "2026-12-22",
       "day_name": "Mar",
       "day_label": "Mar 22/12",
-      "status": "PLAN",
+      "status": "DONE",
       "is_today": false,
-      "is_past": false,
-      "bike_done": false,
-      "bike_done_summary": null,
-      "gym_done": false,
+      "is_past": true,
+      "bike_done": true,
+      "bike_done_summary": "Bici 2h30m (123 waTSS, xP 261W)",
+      "gym_done": true,
       "gym": {
         "status": "NONE",
         "minutes": 0,
@@ -160,40 +160,15 @@
         "label": "Nessuna",
         "recipe": ""
       },
-      "type_label": "Tempo Z3 + Fondo Z2",
-      "color": "#1ABC9C",
+      "type_label": "Bici Svolta",
+      "color": "#2ECC71",
       "hours": 2.5,
       "total_min": 150,
-      "watss": 135.5,
-      "kj": 2340,
-      "w_cyc": 0.34,
-      "blocks": [
-        {
-          "id": "TEMPO",
-          "label": "Tempo Z3",
-          "qty": 60,
-          "unit": "min",
-          "minutes": 60,
-          "color": "#1ABC9C",
-          "watss": 63.7,
-          "kj": 990,
-          "w_cyc": 0.22,
-          "recipe": "1h00m @ 278-311W (82-90 rpm)"
-        },
-        {
-          "id": "Z2",
-          "label": "Fondo Z2",
-          "qty": 90,
-          "unit": "min",
-          "minutes": 90,
-          "color": "#3B8ED0",
-          "watss": 71.8,
-          "kj": 1350,
-          "w_cyc": 0.12,
-          "recipe": "1h30m @ 240-274W (85-92 rpm)"
-        }
-      ],
-      "note": "2 blocchi bici • eW' +0.34",
+      "watss": 122.7,
+      "kj": 2166,
+      "w_cyc": 0.07,
+      "blocks": [],
+      "note": "Bici 2h30m (123 waTSS, xP 261W)",
       "warning": null,
       "morning": {
         "ctl": 51.0,
@@ -204,13 +179,13 @@
         "ndec": 0.24
       },
       "closing": {
-        "ctl": 53.0,
-        "atl": 67.3,
-        "tsb_tomorrow": -14.3,
-        "acwr": 1.27,
-        "ramp": 4.8,
+        "ctl": 52.7,
+        "atl": 65.5,
+        "tsb_tomorrow": -12.8,
+        "acwr": 1.24,
+        "ramp": 4.5,
         "monotony": 1.15,
-        "doms": 11
+        "doms": 10
       },
       "cap_info": {
         "level": "Spinto",
@@ -271,11 +246,11 @@
       "date": "2026-12-23",
       "day_name": "Mer",
       "day_label": "Mer 23/12",
-      "status": "PLAN",
-      "is_today": false,
+      "status": "DONE",
+      "is_today": true,
       "is_past": false,
-      "bike_done": false,
-      "bike_done_summary": null,
+      "bike_done": true,
+      "bike_done_summary": "Bici 1h00m (153 waTSS, xP 296W)",
       "gym_done": false,
       "gym": {
         "status": "NONE",
@@ -286,63 +261,38 @@
         "label": "Nessuna",
         "recipe": ""
       },
-      "type_label": "30\"/30\" HIIT + Fondo Z2",
-      "color": "#C0392B",
-      "hours": 1.0,
+      "type_label": "Bici Svolta",
+      "color": "#2ECC71",
+      "hours": 1.01,
       "total_min": 60,
-      "watss": 82.5,
-      "kj": 1013,
-      "w_cyc": 1.05,
-      "blocks": [
-        {
-          "id": "HIIT_30_30",
-          "label": "30\"/30\" HIIT",
-          "qty": 2,
-          "unit": "x10'",
-          "minutes": 25,
-          "color": "#C0392B",
-          "watss": 54.5,
-          "kj": 488,
-          "w_cyc": 1.0,
-          "recipe": "2x 10x(30\"/30\") / 5' rec @ 442-480W (95-105 rpm)"
-        },
-        {
-          "id": "Z2",
-          "label": "Fondo Z2",
-          "qty": 35,
-          "unit": "min",
-          "minutes": 35,
-          "color": "#3B8ED0",
-          "watss": 28.0,
-          "kj": 525,
-          "w_cyc": 0.05,
-          "recipe": "35m @ 240-274W (85-92 rpm)"
-        }
-      ],
-      "note": "2 blocchi bici • eW' +1.05",
+      "watss": 153.0,
+      "kj": 912,
+      "w_cyc": 4.51,
+      "blocks": [],
+      "note": "Bici 1h00m (153 waTSS, xP 296W)",
       "warning": null,
       "morning": {
-        "ctl": 53.0,
-        "atl": 67.3,
-        "tsb": -14.3,
+        "ctl": 52.7,
+        "atl": 65.5,
+        "tsb": -12.8,
         "doms": 7,
-        "ew_5d": 1.01,
-        "ndec": 0.24
+        "ew_5d": 0.74,
+        "ndec": 4.97
       },
       "closing": {
-        "ctl": 53.7,
-        "atl": 69.5,
-        "tsb_tomorrow": -15.8,
-        "acwr": 1.29,
-        "ramp": 4.9,
-        "monotony": 1.17,
-        "doms": 12
+        "ctl": 55.1,
+        "atl": 78.0,
+        "tsb_tomorrow": -22.9,
+        "acwr": 1.42,
+        "ramp": 6.3,
+        "monotony": 1.23,
+        "doms": 8
       },
       "cap_info": {
         "level": "Spinto",
         "profile_used": "Aggressivo",
         "floor_watss": 34,
-        "max_safe_watss": 184,
+        "max_safe_watss": 196,
         "limiters": [
           "ACWR",
           "Ramp",
@@ -353,7 +303,7 @@
           {
             "key": "TSB",
             "title": "Freschezza (TSB)",
-            "val": "-14",
+            "val": "-13",
             "state": "GREEN",
             "color": "#2ECC71"
           },
@@ -367,31 +317,31 @@
           {
             "key": "eW'",
             "title": "Cicli Anaerob. (eW')",
-            "val": "1.0/1.6",
+            "val": "0.7/1.6",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "nDec",
             "title": "Deriva Eff. (nDec%)",
-            "val": "+0.2%",
+            "val": "+5.0%",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "ACWR",
             "title": "Rapporto Carico",
-            "val": "1.27",
-            "state": "YELLOW",
-            "color": "#F39C12"
+            "val": "1.24",
+            "state": "GREEN",
+            "color": "#2ECC71"
           }
         ],
         "caps": {
-          "Z2": 3.75,
-          "TEMPO": 3.0,
+          "Z2": 4.0,
+          "TEMPO": 3.25,
           "SS": 2.5,
           "HIIT": 1.75,
-          "HYBRID": 3.25,
+          "HYBRID": 3.5,
           "PALESTRA": "Forza"
         }
       }
@@ -408,108 +358,96 @@
       "bike_done_summary": null,
       "gym_done": false,
       "gym": {
-        "status": "NONE",
-        "minutes": 0,
-        "load_sys": 0.0,
-        "load_mech": 0.0,
-        "load_tot": 0.0,
-        "label": "Nessuna",
-        "recipe": ""
+        "status": "PLAN",
+        "minutes": 100,
+        "load_sys": 60.0,
+        "load_mech": 20.0,
+        "load_tot": 80.0,
+        "label": "Palestra",
+        "recipe": "100' Forza Gambe + Core (~80 Eq, +20 DOMS)"
       },
-      "type_label": "Fondo Z2",
-      "color": "#3B8ED0",
-      "hours": 1.0,
-      "total_min": 60,
-      "watss": 47.8,
-      "kj": 900,
-      "w_cyc": 0.08,
-      "blocks": [
-        {
-          "id": "Z2",
-          "label": "Fondo Z2",
-          "qty": 60,
-          "unit": "min",
-          "minutes": 60,
-          "color": "#3B8ED0",
-          "watss": 47.8,
-          "kj": 900,
-          "w_cyc": 0.08,
-          "recipe": "1h00m @ 240-274W (85-92 rpm)"
-        }
-      ],
-      "note": "1 blocco bici • eW' +0.08",
+      "type_label": "Palestra",
+      "color": "#9B59B6",
+      "hours": 1.67,
+      "total_min": 100,
+      "watss": 80.0,
+      "kj": 0,
+      "w_cyc": 0.0,
+      "blocks": [],
+      "note": "Palestra 100'",
       "warning": null,
       "morning": {
-        "ctl": 53.7,
-        "atl": 69.5,
-        "tsb": -15.8,
-        "doms": 8,
-        "ew_5d": 2.06,
-        "ndec": null
+        "ctl": 55.1,
+        "atl": 78.0,
+        "tsb": -22.9,
+        "doms": 6,
+        "ew_5d": 5.25,
+        "ndec": 4.97
       },
       "closing": {
-        "ctl": 53.6,
-        "atl": 66.4,
-        "tsb_tomorrow": -12.8,
-        "acwr": 1.24,
-        "ramp": 4.1,
-        "monotony": 1.1,
-        "doms": 9
+        "ctl": 54.9,
+        "atl": 78.3,
+        "tsb_tomorrow": -23.4,
+        "acwr": 1.43,
+        "ramp": 5.4,
+        "monotony": 1.24,
+        "doms": 26
       },
       "cap_info": {
         "level": "Spinto",
         "profile_used": "Aggressivo",
-        "floor_watss": 35,
-        "max_safe_watss": 178,
+        "floor_watss": 0,
+        "max_safe_watss": 128,
         "limiters": [
           "ACWR",
-          "Ramp"
+          "Ramp",
+          "TSB"
         ],
         "deriva_state": "NONE",
         "semaphores": [
           {
             "key": "TSB",
             "title": "Freschezza (TSB)",
-            "val": "-16",
-            "state": "GREEN",
-            "color": "#2ECC71"
+            "val": "-23",
+            "state": "YELLOW",
+            "color": "#F39C12"
           },
           {
             "key": "DOMS",
             "title": "Fatica Musc. (DOMS)",
-            "val": "8",
+            "val": "6",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "eW'",
             "title": "Cicli Anaerob. (eW')",
-            "val": "2.1/1.6",
+            "val": "5.2/1.6",
             "state": "RED",
             "color": "#E04F5F"
           },
           {
             "key": "nDec",
             "title": "Deriva Eff. (nDec%)",
-            "val": "N/D",
+            "val": "+5.0%",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "ACWR",
             "title": "Rapporto Carico",
-            "val": "1.29",
+            "val": "1.42",
             "state": "YELLOW",
             "color": "#F39C12"
           }
         ],
         "caps": {
-          "Z2": 3.75,
-          "TEMPO": 3.0,
-          "SS": 2.5,
+          "Z2": 2.5,
+          "TEMPO": 2.0,
+          "SS": 1.75,
           "HIIT": 0.0,
-          "HYBRID": 3.0,
-          "PALESTRA": "Forza"
+          "HYBRID": 2.25,
+          "PALESTRA": "Stop"
         }
       }
     },
@@ -544,27 +482,27 @@
       "note": "Riposo completo (0 waTSS)",
       "warning": null,
       "morning": {
-        "ctl": 53.6,
-        "atl": 66.4,
-        "tsb": -12.8,
-        "doms": 6,
-        "ew_5d": 1.47,
-        "ndec": null
+        "ctl": 54.9,
+        "atl": 78.3,
+        "tsb": -23.4,
+        "doms": 17,
+        "ew_5d": 4.58,
+        "ndec": 4.97
       },
       "closing": {
-        "ctl": 52.3,
-        "atl": 56.9,
-        "tsb_tomorrow": -4.6,
-        "acwr": 1.09,
-        "ramp": 4.0,
-        "monotony": 1.1,
-        "doms": 6
+        "ctl": 53.6,
+        "atl": 67.1,
+        "tsb_tomorrow": -13.5,
+        "acwr": 1.25,
+        "ramp": 5.3,
+        "monotony": 1.24,
+        "doms": 17
       },
       "cap_info": {
         "level": "Spinto",
         "profile_used": "Aggressivo",
-        "floor_watss": 35,
-        "max_safe_watss": 158,
+        "floor_watss": 0,
+        "max_safe_watss": 104,
         "limiters": [
           "Ramp",
           "ACWR",
@@ -575,46 +513,46 @@
           {
             "key": "TSB",
             "title": "Freschezza (TSB)",
-            "val": "-13",
-            "state": "GREEN",
-            "color": "#2ECC71"
-          },
-          {
-            "key": "DOMS",
-            "title": "Fatica Musc. (DOMS)",
-            "val": "6",
-            "state": "GREEN",
-            "color": "#2ECC71"
-          },
-          {
-            "key": "eW'",
-            "title": "Cicli Anaerob. (eW')",
-            "val": "1.5/1.6",
+            "val": "-23",
             "state": "YELLOW",
             "color": "#F39C12"
           },
           {
+            "key": "DOMS",
+            "title": "Fatica Musc. (DOMS)",
+            "val": "17",
+            "state": "YELLOW",
+            "color": "#F39C12"
+          },
+          {
+            "key": "eW'",
+            "title": "Cicli Anaerob. (eW')",
+            "val": "4.6/1.6",
+            "state": "RED",
+            "color": "#E04F5F"
+          },
+          {
             "key": "nDec",
             "title": "Deriva Eff. (nDec%)",
-            "val": "N/D",
+            "val": "+5.0%",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "ACWR",
             "title": "Rapporto Carico",
-            "val": "1.24",
-            "state": "GREEN",
-            "color": "#2ECC71"
+            "val": "1.43",
+            "state": "YELLOW",
+            "color": "#F39C12"
           }
         ],
         "caps": {
-          "Z2": 3.25,
-          "TEMPO": 2.75,
-          "SS": 2.0,
-          "HIIT": 1.75,
-          "HYBRID": 2.75,
-          "PALESTRA": "Forza"
+          "Z2": 2.0,
+          "TEMPO": 1.75,
+          "SS": 1.25,
+          "HIIT": 0.0,
+          "HYBRID": 1.75,
+          "PALESTRA": "Stop"
         }
       }
     },
@@ -674,72 +612,75 @@
       "note": "2 blocchi bici • eW' +0.96",
       "warning": null,
       "morning": {
-        "ctl": 52.3,
-        "atl": 56.9,
-        "tsb": -4.6,
-        "doms": 4,
-        "ew_5d": 1.47,
-        "ndec": null
+        "ctl": 53.6,
+        "atl": 67.1,
+        "tsb": -13.5,
+        "doms": 11,
+        "ew_5d": 4.58,
+        "ndec": 4.97
       },
       "closing": {
-        "ctl": 55.2,
-        "atl": 73.9,
-        "tsb_tomorrow": -18.7,
-        "acwr": 1.34,
-        "ramp": 3.2,
-        "monotony": 1.17,
-        "doms": 11
+        "ctl": 56.5,
+        "atl": 82.7,
+        "tsb_tomorrow": -26.1,
+        "acwr": 1.46,
+        "ramp": 4.4,
+        "monotony": 1.3,
+        "doms": 19
       },
       "cap_info": {
         "level": "Spinto",
         "profile_used": "Aggressivo",
-        "floor_watss": 34,
-        "max_safe_watss": 240,
-        "limiters": [],
+        "floor_watss": 35,
+        "max_safe_watss": 194,
+        "limiters": [
+          "ACWR",
+          "TSB"
+        ],
         "deriva_state": "NONE",
         "semaphores": [
           {
             "key": "TSB",
             "title": "Freschezza (TSB)",
-            "val": "-5",
+            "val": "-13",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "DOMS",
             "title": "Fatica Musc. (DOMS)",
-            "val": "4",
+            "val": "11",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "eW'",
             "title": "Cicli Anaerob. (eW')",
-            "val": "1.5/1.6",
-            "state": "YELLOW",
-            "color": "#F39C12"
+            "val": "4.6/1.6",
+            "state": "RED",
+            "color": "#E04F5F"
           },
           {
             "key": "nDec",
             "title": "Deriva Eff. (nDec%)",
-            "val": "N/D",
+            "val": "+5.0%",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "ACWR",
             "title": "Rapporto Carico",
-            "val": "1.09",
-            "state": "GREEN",
-            "color": "#2ECC71"
+            "val": "1.25",
+            "state": "YELLOW",
+            "color": "#F39C12"
           }
         ],
         "caps": {
-          "Z2": 5.0,
-          "TEMPO": 4.25,
+          "Z2": 4.0,
+          "TEMPO": 3.25,
           "SS": 2.5,
-          "HIIT": 1.75,
-          "HYBRID": 4.25,
+          "HIIT": 0.0,
+          "HYBRID": 3.5,
           "PALESTRA": "Forza"
         }
       }
@@ -800,50 +741,52 @@
       "note": "2 blocchi bici • eW' +0.23",
       "warning": null,
       "morning": {
-        "ctl": 55.2,
-        "atl": 73.9,
-        "tsb": -18.7,
-        "doms": 8,
-        "ew_5d": 2.43,
+        "ctl": 56.5,
+        "atl": 82.7,
+        "tsb": -26.1,
+        "doms": 13,
+        "ew_5d": 5.54,
         "ndec": null
       },
       "closing": {
-        "ctl": 56.4,
-        "atl": 78.2,
-        "tsb_tomorrow": -21.8,
-        "acwr": 1.39,
-        "ramp": 4.2,
-        "monotony": 1.26,
-        "doms": 11
+        "ctl": 57.6,
+        "atl": 85.6,
+        "tsb_tomorrow": -28.0,
+        "acwr": 1.49,
+        "ramp": 5.4,
+        "monotony": 1.41,
+        "doms": 16
       },
       "cap_info": {
         "level": "Spinto",
         "profile_used": "Aggressivo",
-        "floor_watss": 36,
-        "max_safe_watss": 162,
+        "floor_watss": 0,
+        "max_safe_watss": 110,
         "limiters": [
-          "ACWR"
+          "ACWR",
+          "TSB",
+          "Ramp"
         ],
         "deriva_state": "NONE",
         "semaphores": [
           {
             "key": "TSB",
             "title": "Freschezza (TSB)",
-            "val": "-19",
-            "state": "YELLOW",
-            "color": "#F39C12"
+            "val": "-26",
+            "state": "RED",
+            "color": "#E04F5F"
           },
           {
             "key": "DOMS",
             "title": "Fatica Musc. (DOMS)",
-            "val": "8",
+            "val": "13",
             "state": "GREEN",
             "color": "#2ECC71"
           },
           {
             "key": "eW'",
             "title": "Cicli Anaerob. (eW')",
-            "val": "2.4/1.6",
+            "val": "5.5/1.6",
             "state": "RED",
             "color": "#E04F5F"
           },
@@ -857,18 +800,18 @@
           {
             "key": "ACWR",
             "title": "Rapporto Carico",
-            "val": "1.34",
+            "val": "1.46",
             "state": "YELLOW",
             "color": "#F39C12"
           }
         ],
         "caps": {
-          "Z2": 3.25,
-          "TEMPO": 2.75,
-          "SS": 2.25,
+          "Z2": 2.25,
+          "TEMPO": 1.75,
+          "SS": 0.0,
           "HIIT": 0.0,
-          "HYBRID": 2.75,
-          "PALESTRA": "Up/Core"
+          "HYBRID": 0.0,
+          "PALESTRA": "Stop"
         }
       }
     }
